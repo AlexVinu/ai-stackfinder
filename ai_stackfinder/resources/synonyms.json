@@ -1,0 +1,17 @@
+{
+  "база данных": ["database", "бд", "базы данных"],
+  "полнотекстовый поиск": ["full text search", "fts5"],
+  "поиск": ["search"],
+  "хранилище": ["storage"],
+  "мониторинг": ["monitoring"],
+  "фреймворк": ["framework"],
+  "авторизация": ["authorization"],
+  "очередь": ["queue"],
+  "тестирование": ["testing"],
+  "аналитика": ["analytics"],
+  "автоматизация": ["automation"],
+  "контейнеры": ["containers"],
+  "перевод": ["translation"],
+  "машинное обучение": ["machine learning", "ml"],
+  "интерфейс": ["frontend", "ui"]
+}

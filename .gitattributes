@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gz binary
+*.bin binary
+*.jsonl linguist-generated=true
+ai_stackfinder/resources/catalog/** linguist-vendored=true
+data/training/** linguist-vendored=true

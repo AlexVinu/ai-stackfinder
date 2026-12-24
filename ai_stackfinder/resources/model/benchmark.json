@@ -1,0 +1,45 @@
+{
+  "packages_in_snapshot": 6284,
+  "pair_count": 52804,
+  "retrieval_top_cosine": 100,
+  "seed": 4731,
+  "selected_epoch": 25,
+  "test": {
+    "cosine": {
+      "hit@10": 0.248087,
+      "mrr@10": 0.11592,
+      "recall@10": 0.132534
+    },
+    "neural": {
+      "hit@10": 0.218579,
+      "mrr@10": 0.096821,
+      "recall@10": 0.110178
+    },
+    "popularity": {
+      "hit@10": 0.238251,
+      "mrr@10": 0.101234,
+      "recall@10": 0.122046
+    }
+  },
+  "test_mrr_neural_minus_cosine_bootstrap95": [
+    -0.038134,
+    0.001691
+  ],
+  "test_pool_recall_ceiling": 0.422091,
+  "test_queries": 915,
+  "test_year": 2019,
+  "train_queries": 2973,
+  "train_through": 2017,
+  "validation_mrr_by_epoch": {
+    "1": 0.108535,
+    "10": 0.113489,
+    "15": 0.116861,
+    "20": 0.116691,
+    "25": 0.123465,
+    "3": 0.121345,
+    "30": 0.120849,
+    "5": 0.112779
+  },
+  "validation_queries": 790,
+  "validation_year": 2018
+}

@@ -1,0 +1,120 @@
+{
+  "files": {
+    "alg--DIRECTORY.md": {
+      "bytes": 85361,
+      "sha256": "a4e600c8d8f4e8ef478e8df201ae7c16d69c56287b1e1076e185de377d848835",
+      "source": "https://raw.githubusercontent.com/TheAlgorithms/Python/9059f70e80e3be3c987b9e7c20d63f5053b0d440/DIRECTORY.md"
+    },
+    "alg--LICENSE.md": {
+      "bytes": 1095,
+      "sha256": "4395a1dc4bda1d6054c45b4d1230c709c7398e6d66f1d0aff4b22d95973bea56",
+      "source": "https://raw.githubusercontent.com/TheAlgorithms/Python/9059f70e80e3be3c987b9e7c20d63f5053b0d440/LICENSE.md"
+    },
+    "alt--LICENSE": {
+      "bytes": 11694,
+      "sha256": "c76f488fd52bf3c9bac423df8456156f997835d1bc012f4786d07c1208aad409",
+      "source": "https://raw.githubusercontent.com/altstackHQ/altstack-data/310abfba124343830dd06cfc31de4ddb4a978aa7/LICENSE"
+    },
+    "alt--README.md": {
+      "bytes": 19390,
+      "sha256": "a0d67fea4326f438ddacf162f1e4b57504936b1630d7090f6198f19529fe4944",
+      "source": "https://raw.githubusercontent.com/altstackHQ/altstack-data/310abfba124343830dd06cfc31de4ddb4a978aa7/README.md"
+    },
+    "alt--data__tools.json": {
+      "bytes": 192541,
+      "sha256": "d26ae01763725a4f8625f9e527393dcb5d44408d2e284bf7670d0eb081e3f758",
+      "source": "https://raw.githubusercontent.com/altstackHQ/altstack-data/310abfba124343830dd06cfc31de4ddb4a978aa7/data/tools.json"
+    },
+    "cncf--LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "source": "https://raw.githubusercontent.com/cncf/landscape/d90a116a2263315b11e11f950784360db12c30fe/LICENSE"
+    },
+    "cncf--README.md": {
+      "bytes": 5474,
+      "sha256": "c6ea6a0868d0342775f2059909c8c92565fd81f7e6852c25f0435408d09bea5a",
+      "source": "https://raw.githubusercontent.com/cncf/landscape/d90a116a2263315b11e11f950784360db12c30fe/README.md"
+    },
+    "cncf--landscape.yml": {
+      "bytes": 1178164,
+      "sha256": "5de242d797f9898783592eacd4c10e921e86ea9336cf59293c6f27f03f5a568f",
+      "source": "https://raw.githubusercontent.com/cncf/landscape/d90a116a2263315b11e11f950784360db12c30fe/landscape.yml"
+    },
+    "compose--LICENSE": {
+      "bytes": 7048,
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/LICENSE"
+    },
+    "compose--README.md": {
+      "bytes": 6607,
+      "sha256": "879fa3222cf509885aa37b55268882252ba65908597b726378c0a62a275041f7",
+      "source": "https://raw.githubusercontent.com/docker/awesome-compose/2fee7d3e736cd8a6576bdbc8ac8b85508b5f5959/README.md"
+    },
+    "design--LICENSE.md": {
+      "bytes": 1219,
+      "sha256": "07a8cd752d929cf9d167f4f743e6601ad371bf89ebb7196adb255a7bbc8d4644",
+      "source": "https://raw.githubusercontent.com/iluwatar/java-design-patterns/4cabb204f240240bea319605a5ffa46ded728001/LICENSE.md"
+    },
+    "design--pom.xml": {
+      "bytes": 19325,
+      "sha256": "782b3254d275872f723f97c7f6dfdc2b8356ad90a5fccc0d00c6fc89a62af18c",
+      "source": "https://raw.githubusercontent.com/iluwatar/java-design-patterns/4cabb204f240240bea319605a5ffa46ded728001/pom.xml"
+    },
+    "dev--LICENSE": {
+      "bytes": 1100,
+      "sha256": "3fd25cb0fa4e9cc39f872d7a0fcc1c5e136d178d6f3c2782fb9389bba33e5741",
+      "source": "https://raw.githubusercontent.com/RitualDev-Lab/DevShelf/3f8ab2479afa9d8471556f390226c2c5941997c1/LICENSE"
+    },
+    "dev--site__data.json": {
+      "bytes": 896925,
+      "sha256": "70b3ec79859119dc68933a784c05ad9fcb7dfc46b011bc2fe0a348d8933bb93e",
+      "source": "https://raw.githubusercontent.com/RitualDev-Lab/DevShelf/3f8ab2479afa9d8471556f390226c2c5941997c1/site/data.json"
+    },
+    "jet--LICENSE": {
+      "bytes": 1075,
+      "sha256": "7f384bfbb8831372f6d5bc39c7197ecc53e566cc84b8adb2810ae49e91ac8594",
+      "source": "https://raw.githubusercontent.com/JetBrains-Research/similar-python-dependencies/1257fbbb1ea3dbf9d3e492b47be413ac0046ec9f/LICENSE"
+    },
+    "jet--benchmark__benchmark.txt": {
+      "bytes": 279976,
+      "sha256": "a8f9b4be1b717ed5407d58e75a46b66e03869bc4a7825e7bb577d9c2d0608d89",
+      "source": "https://raw.githubusercontent.com/JetBrains-Research/similar-python-dependencies/1257fbbb1ea3dbf9d3e492b47be413ac0046ec9f/benchmark/benchmark.txt"
+    },
+    "jet--processed__requirements_history.txt": {
+      "bytes": 4194049,
+      "sha256": "a9fbaa418b7b0a369dbf4e42c32a784ab4a3d09590a750c0fbd0c629f4a621ee",
+      "source": "https://raw.githubusercontent.com/JetBrains-Research/similar-python-dependencies/1257fbbb1ea3dbf9d3e492b47be413ac0046ec9f/processed/requirements_history.txt"
+    },
+    "lang--LICENSE": {
+      "bytes": 1056,
+      "sha256": "7717070c5a8c85440ff2312930bb30dd19002ab5bc235c9800042767f6f5242f",
+      "source": "https://raw.githubusercontent.com/github-linguist/linguist/ebda35ed17a8c60935e25f0a9845507b1417e479/LICENSE"
+    },
+    "lang--lib__linguist__languages.yml": {
+      "bytes": 171846,
+      "sha256": "bd94f41e98cbba24ccd0aa4349fa785a908e0a00dafdca878b14ba3d14f2b0ef",
+      "source": "https://raw.githubusercontent.com/github-linguist/linguist/ebda35ed17a8c60935e25f0a9845507b1417e479/lib/linguist/languages.yml"
+    },
+    "models--LICENSE": {
+      "bytes": 1067,
+      "sha256": "dc2dc41c9fea2fd3c41c21c6f484844cab367800b88ff24781f980ad3a9d160a",
+      "source": "https://raw.githubusercontent.com/anomalyco/models.dev/9287c9869ed5d9bce2ee080c555881916691d2df/LICENSE"
+    },
+    "models--api.json": {
+      "bytes": 7521195,
+      "sha256": "e95c6fab23f6800f09fbd997eceaa255f8b44d8475fa5099dd1b89e9aee894e5",
+      "source": "https://models.dev/api.json?type=all"
+    },
+    "oss--LICENSE": {
+      "bytes": 6837,
+      "sha256": "168c46ec2b3123c2f43cb843761e2c486b0497137cbdfaaa31c718b290600516",
+      "source": "https://raw.githubusercontent.com/i-ayushsingh/oss-tools-dataset/ef582e4428dbcd92f282bcb8877141f4934d014a/LICENSE"
+    },
+    "oss--data__tools.json": {
+      "bytes": 994277,
+      "sha256": "f2ddad7a77a56e138b47959ebd88e520efec1b487f70fcdef777b4cf260c8757",
+      "source": "https://raw.githubusercontent.com/i-ayushsingh/oss-tools-dataset/ef582e4428dbcd92f282bcb8877141f4934d014a/data/tools.json"
+    }
+  },
+  "snapshot": "2026-12-24"
+}
