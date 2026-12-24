@@ -33,10 +33,33 @@ class Evidence(StrictModel):
         return self
 
 
+class Relation(StrictModel):
+    target: Identifier
+    kind: Literal["sdk", "substitute", "declared", "tested", "co_use"]
+    source: URL
+    version: Text | None = None
+    target_version: Text | None = None
+    test: Text | None = None
+
+    @model_validator(mode="after")
+    def test_evidence(self):
+        if self.kind == "tested" and not (self.test and self.version and self.target_version):
+            raise ValueError("A successful test requires both versions and reproduction steps")
+        return self
+
+
 class Card(StrictModel):
     id: Identifier
     name: Text
     summary: Text
+    version: Text | None = None
+    ecosystem: Text | None = None
+    relations: list[Relation] = []
+    popularity: int | None = Field(default=None, ge=0)
+    cpu_cores: int | None = Field(default=None, gt=0)
+    gpu: Text | None = None
+    deployment: Text | None = None
+    smoke_test: Text | None = None
     kind: Text
     areas: list[Text] = Field(min_length=1)
     tags: list[str] = []

@@ -1,6 +1,7 @@
 """Rebuildable local search index shared by the CLI and the stdio server."""
 
 import json
+import re
 import sqlite3
 from contextlib import closing
 from itertools import chain
@@ -117,12 +118,31 @@ class Catalog:
         for (key,) in self.db.execute(sql, (expression,)):
             yield self.cards[key], "bm25"
 
-    def search(self, query, limit=10, fuzzy=False):
+    def terms(self, query):
+        """BM25 with dictionary expansion per term. Keep punctuation-sensitive exact hits."""
+        check_query(query, 1)
+        folded = query.strip().casefold()
+        if self.db.execute("SELECT 1 FROM names WHERE folded=?", (folded,)).fetchone():
+            yield from self.matches(query)
+            return
+        words = re.findall(r"\w+", folded)[:24]
+        phrases = dict.fromkeys(
+            [
+                *self.dictionary.get(folded, [folded]),
+                *(phrase for word in words for phrase in self.dictionary.get(word, [word])),
+            ]
+        )
+        expression = " OR ".join('"' + s.replace('"', '""') + '"' for s in list(phrases)[:64])
+        sql = "SELECT id FROM idx WHERE idx MATCH ? ORDER BY bm25(idx,0,8,2,1), id LIMIT 100"
+        for (key,) in self.db.execute(sql, (expression,)):
+            yield self.cards[key], "terms"
+
+    def search(self, query, limit=10, fuzzy=False, terms=False):
         check_query(query, limit)
         if type(fuzzy) is not bool:
             raise ValueError("fuzzy must be boolean")
         hits = []
-        for card, match in self.matches(query):
+        for card, match in self.terms(query) if terms else self.matches(query):
             hits.append(dict(card, match=match))
             if len(hits) == limit:
                 break

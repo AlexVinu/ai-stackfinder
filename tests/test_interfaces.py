@@ -43,6 +43,10 @@ def test_stdio(monkeypatch):
             for query in ("C++", "база данных", "xyznonexistent"):
                 reply = await client.call_tool("search", {"query": query, "limit": 2})
                 assert reply.data == cli("search", query, "--limit", "2")
+            terms = await client.call_tool(
+                "search", {"query": "embedded SQL database", "terms": True}
+            )
+            assert terms.data == cli("search", "embedded SQL database", "--terms")
             roles = {"db": "SQLite", "api": "Neon Launch", "missing": "nosuchnamezz"}
             requirements = {"offline": True}
             reply = await client.call_tool("plan", {"roles": roles, "requirements": requirements})

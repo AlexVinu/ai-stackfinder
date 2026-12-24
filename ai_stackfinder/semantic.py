@@ -1,0 +1,102 @@
+"""Optional local E5 retrieval. Only public cards are cached by the CLI."""
+
+import hashlib
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+from .catalog import check_query
+
+SCHEMA = "e5-v1:name-summary-tags-areas"
+
+
+def passage(card):
+    return "passage: " + " ".join([card["name"], card["summary"], *card["tags"], *card["areas"]])
+
+
+def load_model(folder, device="cpu"):
+    from sentence_transformers import SentenceTransformer
+
+    folder = Path(folder).resolve(strict=True)
+    if not (folder / "model.safetensors").is_file():
+        raise ValueError("Provide a local multilingual-e5-small SafeTensors directory")
+    fingerprint = hashlib.sha256()
+    for path in sorted(folder.rglob("*")):
+        if path.suffix not in (".safetensors", ".model", ".json") or not path.is_file():
+            continue
+        fingerprint.update(str(path.relative_to(folder)).encode())
+        with path.open("rb") as stream:
+            fingerprint.update(hashlib.file_digest(stream, "sha256").digest())
+    model = SentenceTransformer(
+        str(folder),
+        device=device,
+        local_files_only=True,
+        trust_remote_code=False,
+        model_kwargs={"use_safetensors": True},
+    )
+    return model, fingerprint.hexdigest()
+
+
+def index(cards, cache, model, revision):
+    import numpy as np
+
+    keys = sorted(
+        k for k, c in cards.items() if not c.get("archived") and not c.get("listing_only")
+    )
+    if not keys:
+        raise ValueError("No searchable cards")
+    namespace = revision + ":" + SCHEMA
+    vectors = {}
+    pending = []
+    with closing(sqlite3.connect(cache)) as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS embeddings(
+            namespace TEXT, id TEXT, digest TEXT, vector BLOB, PRIMARY KEY(namespace,id))""")
+        for key in keys:
+            text = passage(cards[key])
+            digest = hashlib.sha256(text.encode()).hexdigest()
+            row = db.execute(
+                "SELECT vector FROM embeddings WHERE namespace=? AND id=? AND digest=?",
+                (namespace, key, digest),
+            ).fetchone()
+            if row:
+                vectors[key] = np.frombuffer(row[0], dtype="<f4")
+            else:
+                pending.append((key, digest, text))
+        for start in range(0, len(pending), 256):
+            batch = pending[start : start + 256]
+            encoded = model.encode(
+                [item[2] for item in batch],
+                batch_size=32,
+                normalize_embeddings=True,
+                show_progress_bar=False,
+            )
+            with db:
+                for (key, digest, _), vector in zip(batch, encoded, strict=True):
+                    vectors[key] = np.asarray(vector, dtype="<f4")
+                    db.execute(
+                        "INSERT OR REPLACE INTO embeddings VALUES(?,?,?,?)",
+                        (namespace, key, digest, vectors[key].tobytes()),
+                    )
+    return keys, np.stack([vectors[k] for k in keys]), len(pending)
+
+
+def fuse(*lists):
+    scores = {}
+    for items in lists:
+        for i, key in enumerate(items, 1):
+            scores[key] = scores.get(key, 0) + 1 / (60 + i)
+    return sorted(scores, key=lambda key: (-scores[key], key))
+
+
+def retrieve(catalog, model, indexed, query):
+    import numpy as np
+
+    check_query(query, 1)
+    keys, matrix, _ = indexed
+    vector = model.encode(["query: " + query], normalize_embeddings=True, show_progress_bar=False)[
+        0
+    ]
+    dense = [keys[i] for i in np.argsort(-(matrix @ vector), kind="stable")[:100]]
+    lexical = [c["id"] for c, _ in catalog.matches(query)][:100]
+    words = [c["id"] for c, _ in catalog.terms(query)][:100]
+    return {"phrase": lexical, "bm25": words, "e5": dense, "rrf": fuse(words, dense)}

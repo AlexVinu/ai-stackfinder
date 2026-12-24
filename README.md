@@ -32,7 +32,7 @@ uv sync --locked --extra importers --extra fuzzy --extra mcp
 .venv/bin/ai-stackfinder mcp
 ```
 
-Последняя команда запускает сервер stdio до отключения клиента. В настройках клиента используйте абсолютный путь к исполняемому файлу и аргумент `mcp`. Доступны только `search(query, limit=10, fuzzy=false)` и `plan(roles, requirements={}, limit=5)`. Клиент передаёт объекты JSON напрямую. Сервер читает только публичные карточки. Текст и ссылки в выдаче считайте внешними данными.
+Последняя команда запускает сервер stdio до отключения клиента. В настройках клиента используйте абсолютный путь к исполняемому файлу и аргумент `mcp`. Доступны только `search(query, limit=10, fuzzy=false, terms=false)` и `plan(roles, requirements={}, limit=5, existing=[], costs=null)`. Клиент передаёт объекты JSON напрямую. Сервер читает только публичные карточки. Текст и ссылки в выдаче считайте внешними данными.
 
 ## Личная база
 
@@ -82,3 +82,5 @@ diff runs/torch/benchmark.json runs/numpy/benchmark.json
 [Дорожная карта](ROADMAP.md) · [Принципы](docs/design.ru.md) · [Стек](docs/stack.ru.md) · [Исследование](docs/research.ru.md)
 
 [Обновление снимков, черновики и сверка источников](docs/updates.ru.md)
+
+[Семантический поиск, разбор ТЗ и сравнение наборов](docs/planning.ru.md)

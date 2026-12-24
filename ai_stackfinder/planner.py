@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from .catalog import check_query
+from .stacks import compare, validate_selection, version_rule, version_status
 from .updates import quality
 
 
@@ -128,7 +129,7 @@ def assemble(options, budget):
     return best, remaining <= 0
 
 
-def plan(catalog, roles, requirements=None, limit=5):
+def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
     if not isinstance(roles, dict) or not 1 <= len(roles) <= 12:
         raise ValueError("Provide 1 to 12 named roles")
     req = Requirements.parse({} if requirements is None else requirements)
@@ -138,11 +139,12 @@ def plan(catalog, roles, requirements=None, limit=5):
         check_query(role, limit)
         if isinstance(spec, str):
             spec = {"query": spec}
-        if not isinstance(spec, dict) or spec.keys() - {"query", "area", "kind"}:
+        if not isinstance(spec, dict) or spec.keys() - {"query", "area", "kind", "python_version"}:
             raise ValueError("Expected query and optional area, kind")
         for key in {"area", "kind"} & spec.keys():
             check_query(spec[key], 1)
         check_query(spec.get("query"), limit)
+        rule = version_rule(spec.get("python_version"))
         rejected = Counter()
         owner = []
         review_count = 0
@@ -154,6 +156,11 @@ def plan(catalog, roles, requirements=None, limit=5):
                 rejected["role_filter"] += 1
                 continue
             blocked, review = assess(card, req)
+            version = version_status(card, rule)
+            if version == "version":
+                blocked.append(version)
+            elif version:
+                review.append(version)
             if blocked:
                 rejected.update(blocked)
             elif review:
@@ -170,6 +177,11 @@ def plan(catalog, roles, requirements=None, limit=5):
             "rejections": dict(rejected),
         }
     chosen, truncated = assemble(options, req.ram_mb)
+    validate_selection(options, chosen, req)
+    comparison = compare(options, chosen, req, [] if existing is None else existing, limit, costs)
+    comparison["reuse_only"]["missing"] = sorted(
+        roles.keys() - comparison["reuse_only"]["selection"].keys()
+    )
     for role, details in report.items():
         details["selected"] = chosen.get(role)
         if role in chosen:
@@ -185,9 +197,14 @@ def plan(catalog, roles, requirements=None, limit=5):
             details["missing"] = "constraints" if details["rejections"] else "no_match"
     return {
         "roles": report,
+        "comparison": comparison,
         "complete": len(chosen) == len(roles),
         "search_limited": truncated,
-        "compatibility": "unverified"
+        "compatibility": (
+            "tested"
+            if all(pair["verified"] for pair in comparison["current"]["pairs"])
+            else "unverified"
+        )
         if len({c["id"] for c in chosen.values()}) > 1
         else "not_applicable",
     }
