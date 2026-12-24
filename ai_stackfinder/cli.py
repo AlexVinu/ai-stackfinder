@@ -20,6 +20,8 @@ def parser():
     search.add_argument("query")
     search.add_argument("--fuzzy", action="store_true")
     search.add_argument("--terms", action="store_true")
+    search.add_argument("--kind")
+    search.add_argument("--area")
     build = commands.add_parser("plan", help="Check a JSON object mapping role names to queries")
     build.add_argument("roles", type=read_json)
     build.add_argument("--requirements", type=read_json, default={})
@@ -138,7 +140,9 @@ def run(args):
             raise ValueError("--with-notes requires --personal")
         with open_catalog(args.personal, args.dictionary) as catalog:
             if args.command == "search":
-                result = catalog.search(args.query, args.limit, args.fuzzy, args.terms)
+                result = catalog.search(
+                    args.query, args.limit, args.fuzzy, args.terms, kind=args.kind, area=args.area
+                )
             else:
                 result = plan(
                     catalog, args.roles, args.requirements, args.limit, args.existing, args.costs

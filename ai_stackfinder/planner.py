@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from .catalog import check_query
+from .retrieval import grouped
 from .stacks import compare, validate_selection, version_rule, version_status
 from .updates import quality
 
@@ -147,28 +148,38 @@ def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
         rule = version_rule(spec.get("python_version"))
         rejected = Counter()
         owner = []
-        review_count = 0
         eligible = []
-        for card, match in catalog.matches(spec["query"]):
-            if ("area" in spec and spec["area"] not in card["areas"]) or (
-                "kind" in spec and spec["kind"] != card["kind"]
-            ):
-                rejected["role_filter"] += 1
-                continue
+        rows, filtered = catalog.candidates(
+            spec["query"], kind=spec.get("kind"), area=spec.get("area")
+        )
+        if filtered:
+            rejected["role_filter"] = filtered
+        pending = []
+        for card, match in rows:
             blocked, review = assess(card, req)
             version = version_status(card, rule)
             if version == "version":
                 blocked.append(version)
             elif version:
                 review.append(version)
+            if match == "terms" and not review:
+                review.append("task_match_unverified")
             if blocked:
                 rejected.update(blocked)
             elif review:
-                review_count += 1
-                if len(owner) < limit:
-                    owner.append({"card": card, "reasons": review, "match": match})
+                pending.append((card, match, review))
             else:
                 eligible.append(dict(card, match=match))
+        by_reason = {}
+        for card, match, review in pending:
+            by_reason.setdefault(tuple(review), []).append((card, match))
+        order = {c["id"]: i for i, (c, _, _) in enumerate(pending)}
+        for reasons, group in by_reason.items():
+            for card, match in grouped(group):
+                owner.append({"card": card, "reasons": list(reasons), "match": match})
+        owner.sort(key=lambda hit: order[hit["card"]["id"]])
+        review_count = len(owner)
+        owner = owner[:limit]
         if eligible:
             options[role] = eligible
         report[role] = {

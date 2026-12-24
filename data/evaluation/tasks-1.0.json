@@ -1,0 +1,613 @@
+{
+  "metrics": {
+    "train": {
+      "tasks": 15,
+      "first5": 0,
+      "queries": 60,
+      "hit5": 2,
+      "robust5": 0,
+      "hit10": 2,
+      "robust10": 0
+    },
+    "dev": {
+      "tasks": 9,
+      "first5": 0,
+      "queries": 36,
+      "hit5": 0,
+      "robust5": 0,
+      "hit10": 0,
+      "robust10": 0
+    },
+    "tune": {
+      "tasks": 4,
+      "first5": 1,
+      "queries": 16,
+      "hit5": 3,
+      "robust5": 0,
+      "hit10": 3,
+      "robust10": 0
+    },
+    "test": {
+      "tasks": 10,
+      "first5": 0,
+      "queries": 40,
+      "hit5": 1,
+      "robust5": 0,
+      "hit10": 1,
+      "robust10": 0
+    },
+    "all": {
+      "tasks": 38,
+      "first5": 1,
+      "queries": 152,
+      "hit5": 6,
+      "robust5": 0,
+      "hit10": 6,
+      "robust10": 0
+    }
+  },
+  "exact": {
+    "iroh": null,
+    "libp2p": null,
+    "GossipSub": null,
+    "Git": null,
+    "Tkinter": null,
+    "PySide6": null,
+    "keyring": null,
+    "cryptography": null,
+    "llama-cpp-python": null,
+    "PyArrow": null,
+    "FastMCP": 1,
+    "llama.cpp": 1,
+    "C": 1,
+    "C++": 1,
+    "C#": 1
+  },
+  "tasks": [
+    {
+      "split": "dev",
+      "names": [
+        "iroh",
+        "libp2p"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "FastMCP",
+        "MCP Python SDK"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "Git"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "SQLite",
+        "PostgreSQL local"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "Fetch MCP Server"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "llama.cpp"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "Tkinter",
+        "PySide6"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "PyArrow"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "dev",
+      "names": [
+        "llama-cpp-python"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "Blender"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "Inkscape"
+      ],
+      "ranks": [
+        null,
+        null,
+        1,
+        null
+      ],
+      "empty": 3
+    },
+    {
+      "split": "train",
+      "names": [
+        "Audacity"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "GIMP"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "VLC"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "Prometheus"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "htop"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "Traefik",
+        "NGINX"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "MinIO"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "OpenTelemetry"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "LibreOffice"
+      ],
+      "ranks": [
+        null,
+        null,
+        2,
+        null
+      ],
+      "empty": 3
+    },
+    {
+      "split": "train",
+      "names": [
+        "Syncthing",
+        "Nextcloud"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "Ghost"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "Gitea",
+        "GitLab"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "train",
+      "names": [
+        "DBeaver"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "tune",
+      "names": [
+        "Qdrant",
+        "Milvus",
+        "Chroma"
+      ],
+      "ranks": [
+        null,
+        null,
+        1,
+        null
+      ],
+      "empty": 3
+    },
+    {
+      "split": "tune",
+      "names": [
+        "DuckDB"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "tune",
+      "names": [
+        "SQLite FTS5"
+      ],
+      "ranks": [
+        1,
+        null,
+        1,
+        null
+      ],
+      "empty": 2
+    },
+    {
+      "split": "tune",
+      "names": [
+        "HTTPie"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "tune",
+      "names": [],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "GossipSub"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "keyring"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "cryptography"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "Pydantic",
+        "jsonschema"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "graphlib",
+        "NetworkX"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "PEFT",
+        "MLX-LM"
+      ],
+      "ranks": [
+        null,
+        null,
+        1,
+        null
+      ],
+      "empty": 3
+    },
+    {
+      "split": "test",
+      "names": [
+        "MLflow",
+        "MLflow Tracking (local)"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "Safetensors"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "DVC"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [
+        "Ollama",
+        "vLLM"
+      ],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    },
+    {
+      "split": "test",
+      "names": [],
+      "ranks": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "empty": 4
+    }
+  ],
+  "snapshot": "39c9f0f19cc54a423f18cbe070fbf25d26136712d68774a2f2924cf427899519",
+  "queries": "38f345294d2f3c88ca83088ad96dab6c66921ccce7520bc569f229d5e729f505",
+  "cards": 16984,
+  "terms": false
+}

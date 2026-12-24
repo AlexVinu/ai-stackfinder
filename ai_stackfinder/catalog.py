@@ -8,6 +8,7 @@ from itertools import chain
 from pathlib import Path
 
 from . import personal
+from .retrieval import grouped, inferred_kinds, phrases_for
 from .updates import effective
 
 ROOT = Path(__file__).parent / "resources"
@@ -15,6 +16,8 @@ ROOT = Path(__file__).parent / "resources"
 
 def public_cards(root=ROOT):
     identities = json.loads((root / "identities.json").read_text(encoding="utf-8"))
+    overlay = root / "components.json"
+    components = json.loads(overlay.read_text(encoding="utf-8")) if overlay.exists() else {}
     for path in sorted((root / "catalog").glob("*.jsonl")):
         with path.open(encoding="utf-8") as file:
             for line in file:
@@ -23,6 +26,13 @@ def public_cards(root=ROOT):
                 variant = identities.get(key, key)
                 if variant.startswith("private:"):
                     raise ValueError("Reserved namespace")
+                profile = components.get(key)
+                if profile and card["name"] == profile["name"]:
+                    card.update(
+                        kind=profile["kind"],
+                        tags=list(dict.fromkeys(card["tags"] + profile["tags"])),
+                        classification=profile,
+                    )
                 yield dict(card, id=variant, source_key=key)
 
 
@@ -118,31 +128,60 @@ class Catalog:
         for (key,) in self.db.execute(sql, (expression,)):
             yield self.cards[key], "bm25"
 
-    def terms(self, query):
+    def terms(self, query, *, exact=True):
         """BM25 with dictionary expansion per term. Keep punctuation-sensitive exact hits."""
         check_query(query, 1)
         folded = query.strip().casefold()
-        if self.db.execute("SELECT 1 FROM names WHERE folded=?", (folded,)).fetchone():
+        if exact and self.db.execute("SELECT 1 FROM names WHERE folded=?", (folded,)).fetchone():
             yield from self.matches(query)
             return
-        words = re.findall(r"\w+", folded)[:24]
-        phrases = dict.fromkeys(
-            [
-                *self.dictionary.get(folded, [folded]),
-                *(phrase for word in words for phrase in self.dictionary.get(word, [word])),
-            ]
-        )
-        expression = " OR ".join('"' + s.replace('"', '""') + '"' for s in list(phrases)[:64])
-        sql = "SELECT id FROM idx WHERE idx MATCH ? ORDER BY bm25(idx,0,8,2,1), id LIMIT 100"
+        phrases = phrases_for(folded, self.dictionary)
+        expression = " OR ".join('"' + s.replace('"', '""') + '"' for s in phrases)
+        sql = "SELECT id FROM idx WHERE idx MATCH ? ORDER BY bm25(idx,0,8,2,1), id"
         for (key,) in self.db.execute(sql, (expression,)):
             yield self.cards[key], "terms"
 
-    def search(self, query, limit=10, fuzzy=False, terms=False):
+    def candidates(self, query, *, kind=None, area=None, terms=False):
+        check_query(query, 1)
+        for value in (kind, area):
+            if value is not None:
+                check_query(value, 1)
+        if type(terms) is not bool:
+            raise ValueError("terms must be boolean")
+        phrase = list(self.matches(query))
+        exact = bool(phrase and phrase[0][1] == "exact")
+        kinds = {kind} if kind else inferred_kinds(query.casefold()) if not exact else set()
+        # A true name always wins. A generic role alias in an optional profile may
+        # describe a server builder, even when the caller wants a ready server.
+        if exact and not any(c["name"].casefold() == query.strip().casefold() for c, _ in phrase):
+            kinds = {kind} if kind else inferred_kinds(query.casefold())
+            if kinds and not any(c["kind"] in kinds for c, _ in phrase):
+                phrase = []
+                exact = False
+        mcp = not exact and re.search(r"\bmcp\b", query.casefold())
+
+        def applies(card):
+            if kinds and card["kind"] not in kinds or area and area not in card["areas"]:
+                return False
+            if mcp:
+                text = " ".join([card["name"], card["summary"], *card["tags"]]).casefold()
+                return bool(re.search(r"\bmcp\b", text))
+            return True
+
+        rows = phrase
+        accepted = [(c, m) for c, m in rows if applies(c)]
+        if not exact and (terms or (not accepted and '"' not in query and len(query.split()) > 1)):
+            rows = list(self.terms(query, exact=False))
+            accepted = [(c, m) for c, m in rows if applies(c)]
+        return accepted, len(rows) - len(accepted)
+
+    def search(self, query, limit=10, fuzzy=False, terms=False, *, kind=None, area=None):
         check_query(query, limit)
         if type(fuzzy) is not bool:
             raise ValueError("fuzzy must be boolean")
+        rows, _ = self.candidates(query, kind=kind, area=area, terms=terms)
         hits = []
-        for card, match in self.terms(query) if terms else self.matches(query):
+        for card, match in grouped(rows):
             hits.append(dict(card, match=match))
             if len(hits) == limit:
                 break

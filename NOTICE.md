@@ -16,6 +16,8 @@
 | `jet` | [JetBrains Research](https://github.com/JetBrains-Research/similar-python-dependencies), история зависимостей, контрольные задачи, производные граф и модель | [MIT](data/licenses/jet.txt) |
 | `verified` | Ручные карточки по [SQLite](https://sqlite.org/copyright.html), [FTS5](https://sqlite.org/fts5.html), [PostgreSQL](https://www.postgresql.org/about/licence/) и [Neon](https://neon.com/pricing) | Источник и границы оценки записаны в карточке |
 
+У [17 дополнительных карточек](ai_stackfinder/resources/catalog/components.jsonl) источник описания указан в `url`, дата проверки — в `evidence.checked`. [Уточнения типов и поисковых меток](ai_stackfinder/resources/components.json) привязаны к ключам снимка и снабжены ссылками. Условия оплаты по новым описаниям не проверялись.
+
 При импорте поля сокращены и нормализованы, добавлены идентификаторы и собственная классификация. В учебной выборке названия проектов заменены номерами. Авторы исходных материалов не участвуют в выборе стека.
 
 Корпус выбора сжатия содержит производные численные замеры на публичных пакетах из uv.lock, без текстов пакетов. Сценарии созданы для эксперимента. Ответы Gemma содержат только ID вариантов и пропуски. [Методика](docs/ranking.ru.md).

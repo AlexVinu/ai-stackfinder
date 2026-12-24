@@ -1,0 +1,169 @@
+{
+  "cncf:17e42f5b0067223337fb": {
+    "checked": "2026-12-24",
+    "kind": "library",
+    "name": "llama.cpp",
+    "tags": [
+      "llm",
+      "local inference",
+      "cpu",
+      "quantized",
+      "локальный вывод",
+      "языковые модели",
+      "движок",
+      "gguf"
+    ],
+    "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  "cncf:4e883b6189ce1576323d": {
+    "checked": "2026-12-24",
+    "kind": "server",
+    "name": "kubectl-mcp-server",
+    "tags": [
+      "mcp",
+      "server",
+      "agent",
+      "сервер"
+    ],
+    "url": "https://github.com/rohitg00/kubectl-mcp-server"
+  },
+  "cncf:7a223e11bc87529e8f95": {
+    "checked": "2026-12-24",
+    "kind": "product",
+    "name": "Mlflow",
+    "tags": [
+      "experiment tracking",
+      "metrics",
+      "parameters",
+      "logging",
+      "эксперименты",
+      "метрики",
+      "параметры"
+    ],
+    "url": "https://mlflow.org/docs/latest/ml/tracking/"
+  },
+  "dev:03c5a22e072ea3e6d924": {
+    "checked": "2026-12-24",
+    "kind": "server",
+    "name": "Fetch MCP Server",
+    "tags": [
+      "mcp",
+      "server",
+      "agent",
+      "сервер",
+      "fetch",
+      "web pages",
+      "website",
+      "чтение",
+      "веб-страницы"
+    ],
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"
+  },
+  "dev:13eeb6af0c2a4e61895b": {
+    "checked": "2026-12-24",
+    "kind": "library",
+    "name": "FastMCP",
+    "tags": [
+      "python",
+      "mcp",
+      "build server",
+      "tools",
+      "stdio",
+      "agent",
+      "создание сервера",
+      "инструменты",
+      "функции",
+      "разработка"
+    ],
+    "url": "https://gofastmcp.com/getting-started/welcome"
+  },
+  "dev:3c8899a0bbe802524aac": {
+    "checked": "2026-12-24",
+    "kind": "library",
+    "name": "PEFT",
+    "tags": [
+      "adapters",
+      "python",
+      "дообучение",
+      "адаптеры"
+    ],
+    "url": "https://huggingface.co/docs/peft/index"
+  },
+  "dev:858da5ded3ab9a188e11": {
+    "checked": "2026-12-24",
+    "kind": "server",
+    "name": "GitHub MCP Server",
+    "tags": [
+      "mcp",
+      "server",
+      "agent",
+      "сервер"
+    ],
+    "url": "https://github.com/github/github-mcp-server"
+  },
+  "dev:d8843205ac8839eaa6a7": {
+    "checked": "2026-12-24",
+    "kind": "library",
+    "name": "llama.cpp",
+    "tags": [
+      "llm",
+      "local inference",
+      "cpu",
+      "quantized",
+      "локальный вывод",
+      "языковые модели",
+      "движок",
+      "gguf"
+    ],
+    "url": "https://github.com/ggml-org/llama.cpp"
+  },
+  "dev:dbd69625a76afa7c2a4a": {
+    "checked": "2026-12-24",
+    "kind": "server",
+    "name": "Playwright MCP Server",
+    "tags": [
+      "mcp",
+      "server",
+      "agent",
+      "сервер"
+    ],
+    "url": "https://github.com/executeautomation/mcp-playwright"
+  },
+  "dev:f04492e80c8a69b86af4": {
+    "checked": "2026-12-24",
+    "kind": "service",
+    "name": "Anansi Haven (hosted remote MCP server)",
+    "tags": [
+      "mcp",
+      "remote",
+      "hosted",
+      "облачный сервис"
+    ],
+    "url": "https://anansi-haven.anansidata.workers.dev"
+  },
+  "oss:0edbe352-4018-4d09-bb5f-e7e52d3f5fc1": {
+    "checked": "2026-12-24",
+    "kind": "app",
+    "name": "PairDrop",
+    "tags": [
+      "file transfer",
+      "peer-to-peer",
+      "передача файлов"
+    ],
+    "url": "https://github.com/schlagmichdoch/PairDrop"
+  },
+  "verified:sqlite": {
+    "checked": "2026-12-24",
+    "kind": "library",
+    "name": "SQLite",
+    "tags": [
+      "transactions",
+      "transactional",
+      "relational",
+      "встроенная база",
+      "транзакции",
+      "локальное хранение"
+    ],
+    "url": "https://sqlite.org/transactional.html"
+  }
+}
