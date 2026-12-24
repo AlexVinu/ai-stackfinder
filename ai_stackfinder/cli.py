@@ -55,6 +55,12 @@ def parser():
     server = commands.add_parser("mcp", help="Serve public data over stdio")
     server.add_argument("--model", type=Path)
     server.add_argument("--cache", type=Path)
+    example = commands.add_parser(
+        "example", help="Review a single anonymized example before saving locally"
+    )
+    example.add_argument("file", type=Path)
+    example.add_argument("--directory", type=Path, required=True)
+    example.add_argument("--confirm")
     add = commands.add_parser("add", help="Import private JSONL or YAML cards")
     add.add_argument("file", type=Path)
     note = commands.add_parser("note", help="Record a private observation")
@@ -122,6 +128,18 @@ def run(args):
         with open_catalog() as catalog:
             emit(
                 propose(catalog, args.file.read_text(encoding="utf-8"), adapter, args.requirements)
+            )
+    elif args.command == "example":
+        from .examples import record
+
+        with open_catalog() as catalog:
+            emit(
+                record(
+                    catalog,
+                    read_json(args.file.read_text(encoding="utf-8")),
+                    args.directory,
+                    args.confirm,
+                )
             )
     elif args.command == "add":
         from .validation import read_cards
