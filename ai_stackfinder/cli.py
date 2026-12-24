@@ -6,7 +6,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from . import personal
+from . import personal, review_cli
 from .catalog import open_catalog
 from .planner import plan
 
@@ -34,6 +34,7 @@ def parser():
     export = commands.add_parser("export", help="Write personal records to stdout as JSONL")
     for cmd in (add, note, export):
         cmd.add_argument("--personal", type=Path, required=True)
+    review_cli.register(commands)
     return root
 
 
@@ -58,6 +59,8 @@ def run(args):
             if args.variant not in catalog.cards:
                 raise ValueError("Unknown variant")
             emit(personal.observe(args.personal, args.variant, args.kind, args.body))
+    elif args.command not in ("search", "plan"):
+        emit(review_cli.run(args))
     else:
         with open_catalog(args.personal, args.dictionary) as catalog:
             if args.command == "search":

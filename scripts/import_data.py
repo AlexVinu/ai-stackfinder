@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 import yaml
+from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -276,10 +277,27 @@ def langs(folder):
         )
 
 
+def markdown_links(raw):
+    for token in MarkdownIt().parse(raw):
+        if token.type != "inline":
+            continue
+        label = []
+        target = None
+        for child in token.children or ():
+            if child.type == "link_open":
+                target = child.attrGet("href")
+                label = []
+            elif child.type == "link_close" and target:
+                yield "".join(label), target
+                target = None
+            elif target and child.type in ("text", "code_inline"):
+                label.append(child.content)
+
+
 def algorithms(folder):
-    for name, path in re.findall(
-        r"\* \[(.*?)\]\(([^)]+\.py)\)", (folder / "alg--DIRECTORY.md").read_text(encoding="utf-8")
-    ):
+    for name, path in markdown_links((folder / "alg--DIRECTORY.md").read_text(encoding="utf-8")):
+        if not path.endswith(".py") or ":" in path or ".." in path.split("/"):
+            continue
         group = path.split("/")[0].replace("_", " ")
         yield make(
             "alg",
@@ -313,7 +331,11 @@ def designs(folder):
 
 def compose(folder):
     raw = (folder / "compose--README.md").read_text(encoding="utf-8")
-    for name, path in re.findall(r"^- \[\x60([^\x60]+)\x60\]\(([^)]+)\)", raw, re.MULTILINE):
+    for name, path in markdown_links(raw):
+        if not re.fullmatch(
+            r"(?:https://github.com/docker/awesome-compose/tree/master/)?[\w-]+", path
+        ):
+            continue
         key = path.rsplit("/", 1)[-1].lower()
         url = (
             path

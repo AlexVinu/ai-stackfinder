@@ -7,6 +7,7 @@ from itertools import chain
 from pathlib import Path
 
 from . import personal
+from .updates import effective
 
 ROOT = Path(__file__).parent / "resources"
 
@@ -142,4 +143,9 @@ class Catalog:
 
 
 def open_catalog(personal_path=None, dictionary=None):
-    return closing(Catalog(chain(public_cards(), personal.cards(personal_path)), dictionary))
+    return closing(
+        Catalog(
+            effective(personal_path, chain(public_cards(), personal.cards(personal_path))),
+            dictionary,
+        )
+    )

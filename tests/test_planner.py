@@ -1,4 +1,5 @@
 from contextlib import closing
+from datetime import date
 
 import pytest
 from hypothesis import given
@@ -9,7 +10,7 @@ from ai_stackfinder.planner import plan
 
 EVIDENCE = {
     "source": "https://example.org/",
-    "checked": "2025-01-01",
+    "checked": date.today().isoformat(),
     "conditions": "local",
     "limitations": "no hosting",
 }

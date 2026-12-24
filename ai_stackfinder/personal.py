@@ -15,6 +15,16 @@ def database(path, *, write=False):
     with closing(sqlite3.connect(uri, uri=True)) as db:
         if write:
             db.executescript("""
+                CREATE TABLE IF NOT EXISTS revisions(
+                    seq INTEGER PRIMARY KEY, source TEXT NOT NULL, payload TEXT NOT NULL,
+                    delta TEXT NOT NULL, recorded TEXT DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE INDEX IF NOT EXISTS revisions_source ON revisions(source,seq);
+                CREATE TABLE IF NOT EXISTS edits(variant TEXT PRIMARY KEY,patch TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS drafts(
+                    seq INTEGER PRIMARY KEY, payload TEXT NOT NULL,
+                    state TEXT DEFAULT 'pending',reason TEXT
+                );
                 CREATE TABLE IF NOT EXISTS cards(id TEXT PRIMARY KEY, payload TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS observations(
                     variant TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL,

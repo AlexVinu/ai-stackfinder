@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from .catalog import check_query
+from .updates import quality
 
 
 @dataclass(frozen=True)
@@ -83,6 +84,8 @@ def assess(card, req):
         review.append("cost_" + card.get("cost", "unknown"))
     elif not documented(card.get("evidence")):
         review.append("cost_unverified")
+    else:
+        review.extend(quality(card))
     return blocked, review
 
 

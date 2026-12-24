@@ -11,7 +11,7 @@ resolution-markers = [
 
 [[package]]
 name = "ai-stackfinder"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 
 [package.optional-dependencies]
@@ -19,8 +19,10 @@ fuzzy = [
     { name = "rapidfuzz" },
 ]
 importers = [
+    { name = "markdown-it-py" },
     { name = "pydantic" },
     { name = "pyyaml" },
+    { name = "rapidfuzz" },
 ]
 mcp = [
     { name = "fastmcp" },
@@ -34,9 +36,11 @@ train = [
 [package.dev-dependencies]
 dev = [
     { name = "hypothesis" },
+    { name = "markdown-it-py" },
     { name = "pydantic" },
     { name = "pytest" },
     { name = "pyyaml" },
+    { name = "rapidfuzz" },
     { name = "ruff" },
     { name = "setuptools" },
 ]
@@ -44,10 +48,12 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "fastmcp", marker = "extra == 'mcp'", specifier = "==4.2.11" },
+    { name = "markdown-it-py", marker = "extra == 'importers'", specifier = ">=3,<5" },
     { name = "numpy", marker = "extra == 'train'", specifier = ">=2,<3" },
     { name = "pydantic", marker = "extra == 'importers'", specifier = ">=2,<3" },
     { name = "pyyaml", marker = "extra == 'importers'", specifier = ">=6,<7" },
     { name = "rapidfuzz", marker = "extra == 'fuzzy'", specifier = ">=3,<4" },
+    { name = "rapidfuzz", marker = "extra == 'importers'", specifier = ">=3,<4" },
     { name = "torch", marker = "extra == 'train'", specifier = ">=2.6,<3" },
 ]
 provides-extras = ["mcp", "train", "fuzzy", "importers"]
@@ -55,9 +61,11 @@ provides-extras = ["mcp", "train", "fuzzy", "importers"]
 [package.metadata.requires-dev]
 dev = [
     { name = "hypothesis", specifier = ">=6" },
+    { name = "markdown-it-py", specifier = ">=3,<5" },
     { name = "pydantic", specifier = ">=2,<3" },
     { name = "pytest", specifier = ">=8" },
     { name = "pyyaml", specifier = ">=6,<7" },
+    { name = "rapidfuzz", specifier = ">=3,<4" },
     { name = "ruff", specifier = ">=0.11" },
     { name = "setuptools", specifier = ">=77" },
 ]
