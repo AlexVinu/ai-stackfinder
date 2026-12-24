@@ -1,6 +1,7 @@
 """Optional local E5 retrieval. Only public cards are cached by the CLI."""
 
 import hashlib
+import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -15,6 +16,8 @@ def passage(card):
 
 
 def load_model(folder, device="cpu"):
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
     from sentence_transformers import SentenceTransformer
 
     folder = Path(folder).resolve(strict=True)
@@ -37,6 +40,32 @@ def load_model(folder, device="cpu"):
     return model, fingerprint.hexdigest()
 
 
+def prepare_cache(db):
+    """Keep vector data out of personal and unrelated SQLite databases."""
+    db.execute("PRAGMA trusted_schema=OFF")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        objects = db.execute("SELECT type,name FROM sqlite_master WHERE type!='index'").fetchall()
+        if (
+            db.execute("PRAGMA application_id").fetchone()[0]
+            or db.execute("PRAGMA user_version").fetchone()[0]
+            or objects not in ([], [("table", "embeddings")])
+        ):
+            raise ValueError("Use a separate SQLite file for the E5 cache")
+        if objects:
+            columns = [(r[1], r[2], r[5]) for r in db.execute("PRAGMA table_xinfo(embeddings)")]
+            if columns != [
+                ("namespace", "TEXT", 1),
+                ("id", "TEXT", 2),
+                ("digest", "TEXT", 0),
+                ("vector", "BLOB", 0),
+            ]:
+                raise ValueError("Unexpected E5 cache layout")
+        else:
+            db.execute("""CREATE TABLE embeddings(
+                namespace TEXT, id TEXT, digest TEXT, vector BLOB, PRIMARY KEY(namespace,id))""")
+
+
 def index(cards, cache, model, revision):
     import numpy as np
 
@@ -48,9 +77,10 @@ def index(cards, cache, model, revision):
     namespace = revision + ":" + SCHEMA
     vectors = {}
     pending = []
+    if Path(cache).is_symlink():
+        raise ValueError("Refusing to modify a symbolic link")
     with closing(sqlite3.connect(cache)) as db:
-        db.execute("""CREATE TABLE IF NOT EXISTS embeddings(
-            namespace TEXT, id TEXT, digest TEXT, vector BLOB, PRIMARY KEY(namespace,id))""")
+        prepare_cache(db)
         for key in keys:
             text = passage(cards[key])
             digest = hashlib.sha256(text.encode()).hexdigest()

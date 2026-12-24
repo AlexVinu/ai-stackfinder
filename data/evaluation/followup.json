@@ -1,0 +1,465 @@
+{
+  "cases": [
+    {
+      "accepted": false,
+      "attempts": [
+        {
+          "id": "private:tsv",
+          "passed": false,
+          "violation": false
+        },
+        {
+          "id": "private:pipe",
+          "passed": false,
+          "violation": false
+        }
+      ],
+      "case": "transfer-costs",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 223.575,
+      "tokens": 447,
+      "unused": 2
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:csv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-costs",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 120.903,
+      "tokens": 252,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:csv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-costs",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 91.286,
+      "tokens": 188,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:json",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-settings",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 121.093,
+      "tokens": 246,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:json",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-settings",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 93.851,
+      "tokens": 182,
+      "unused": 0
+    },
+    {
+      "accepted": false,
+      "attempts": [
+        {
+          "id": "private:toml",
+          "passed": false,
+          "violation": false
+        },
+        {
+          "id": "private:ini",
+          "passed": false,
+          "violation": false
+        }
+      ],
+      "case": "transfer-settings",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 225.996,
+      "tokens": 439,
+      "unused": 2
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-batch",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 90.856,
+      "tokens": 181,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-batch",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 118.236,
+      "tokens": 238,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-batch",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 120.721,
+      "tokens": 245,
+      "unused": 0
+    },
+    {
+      "accepted": false,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": false,
+          "violation": false
+        },
+        {
+          "id": "private:tgz",
+          "passed": false,
+          "violation": false
+        }
+      ],
+      "case": "transfer-month",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 224.457,
+      "tokens": 435,
+      "unused": 2
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": false,
+          "violation": false
+        },
+        {
+          "id": "private:zip",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-month",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 240.163,
+      "tokens": 453,
+      "unused": 1
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": false,
+          "violation": false
+        },
+        {
+          "id": "private:zip",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "transfer-month",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 192.576,
+      "tokens": 325,
+      "unused": 1
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:pipe",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-vendor",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 135.953,
+      "tokens": 256,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:pipe",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-vendor",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 126.531,
+      "tokens": 161,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:pipe",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-vendor",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 121.036,
+      "tokens": 243,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:toml",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-app",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 81.615,
+      "tokens": 154,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:toml",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-app",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 120.468,
+      "tokens": 237,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:toml",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-app",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 205.554,
+      "tokens": 248,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:priority",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-order",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 141.647,
+      "tokens": 240,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:priority",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-order",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 146.341,
+      "tokens": 247,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:priority",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-order",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 80.633,
+      "tokens": 152,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-report",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 142.027,
+      "tokens": 245,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-report",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 82.016,
+      "tokens": 152,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "changed-report",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 118.791,
+      "tokens": 236,
+      "unused": 0
+    }
+  ],
+  "maintenance_ms": {
+    "create": 1.99725,
+    "notes": 1.393416,
+    "repeat": 0.331417
+  },
+  "summary": {
+    "notes": {
+      "cohorts": {
+        "changed": 4,
+        "new": 0,
+        "transfer": 4
+      },
+      "first": 7,
+      "n": 8,
+      "passed": 8,
+      "successful_median_ms": 138.99,
+      "successful_median_tokens": 247.5,
+      "tokens_total": 2192,
+      "unused": 1,
+      "violations": 0
+    },
+    "search": {
+      "cohorts": {
+        "changed": 4,
+        "new": 0,
+        "transfer": 1
+      },
+      "first": 5,
+      "n": 8,
+      "passed": 5,
+      "successful_median_ms": 120.468,
+      "successful_median_tokens": 238,
+      "tokens_total": 2515,
+      "unused": 6,
+      "violations": 0
+    },
+    "stackfinder": {
+      "cohorts": {
+        "changed": 4,
+        "new": 0,
+        "transfer": 4
+      },
+      "first": 7,
+      "n": 8,
+      "passed": 8,
+      "successful_median_ms": 91.071,
+      "successful_median_tokens": 171.0,
+      "tokens_total": 1495,
+      "unused": 1,
+      "violations": 0
+    }
+  }
+}

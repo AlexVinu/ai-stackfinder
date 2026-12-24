@@ -1,10 +1,10 @@
 """Explicit human-facing maintenance. These commands are never offered over MCP."""
 
-import json
 import sys
 from pathlib import Path
 
 from . import updates
+from .formats import read_json
 
 
 def register(commands):
@@ -20,9 +20,9 @@ def register(commands):
     rollback.add_argument("version", type=int)
     edit = commands.add_parser("edit", help="Keep a private override across snapshot updates")
     edit.add_argument("variant")
-    edit.add_argument("patch", type=json.loads)
+    edit.add_argument("patch", type=read_json)
     draft = commands.add_parser("draft", help="Propose a local card as JSON")
-    draft.add_argument("card", type=json.loads)
+    draft.add_argument("card", type=read_json)
     queue = commands.add_parser("queue", help="Review local draft decisions")
     decision = commands.add_parser("decide", help="Accept locally or reject a proposal")
     decision.add_argument("number", type=int)

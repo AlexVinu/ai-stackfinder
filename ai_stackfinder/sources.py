@@ -7,6 +7,7 @@ from datetime import date
 from http.client import HTTPSConnection
 from urllib.parse import urlsplit
 
+from . import __version__
 from .updates import quality
 
 PAGES = {
@@ -25,7 +26,9 @@ def fetch(url):
     parts = urlsplit(url)
     connection = HTTPSConnection(parts.hostname, timeout=12)
     try:
-        connection.request("GET", parts.path, headers={"User-Agent": "AI-StackFinder/0.2"})
+        connection.request(
+            "GET", parts.path, headers={"User-Agent": f"AI-StackFinder/{__version__}"}
+        )
         response = connection.getresponse()
         if response.status != 200:
             raise ValueError(f"{parts.hostname} returned HTTP {response.status}")

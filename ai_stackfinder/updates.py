@@ -7,6 +7,7 @@ import re
 from datetime import date
 
 from . import personal
+from .storage import EDITABLE, stored_object, stored_patch
 
 
 def encode(value):
@@ -40,13 +41,13 @@ def effective(path, base):
             yield from base
             return
         versions = {
-            source: json.loads(payload)
+            source: stored_object(payload)
             for source, payload in db.execute(
                 "SELECT source,payload FROM revisions WHERE seq IN (SELECT max(seq) FROM revisions GROUP BY source)"
             )
         }
         edits = {
-            key: json.loads(patch) for key, patch in db.execute("SELECT variant,patch FROM edits")
+            key: stored_patch(patch) for key, patch in db.execute("SELECT variant,patch FROM edits")
         }
     for card in base:
         source = card.get("source_key", card["id"]).split(":")[0]
@@ -70,7 +71,7 @@ def prior(path, source):
                     (source,),
                 ).fetchone()
                 if row:
-                    return row[0], json.loads(row[1])
+                    return row[0], stored_object(row[1])
     return 0, {
         c["source_key"]: c for c in public_cards() if c["source_key"].startswith(source + ":")
     }
@@ -150,6 +151,12 @@ def review(path, source, records, ask=None):
     for key in delta["added"]:
         candidates = delta["possible_matches"].get(key, [])
         if not candidates and not delta["removed"]:
+            if (
+                new[key]["cost"] == "free"
+                and ask(encode(new[key]) + "\nConfirm conditions for this free variant (yes): ")
+                != "yes"
+            ):
+                raise ValueError("Cancelled")
             continue
         preview = {k: old[k] for k in candidates}
         decision = ask(
@@ -180,7 +187,7 @@ def rollback(path, source, version):
         ).fetchone()
     if not row:
         raise ValueError("Unknown version for this source")
-    new = json.loads(row[0])
+    new = stored_object(row[0])
     return record(
         path,
         source,
@@ -197,8 +204,10 @@ def rollback(path, source, version):
 
 def history(path):
     with personal.database(path) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='revisions'").fetchone():
+            return []
         return [
-            {"version": seq, "source": source, "recorded": stamp, "changes": json.loads(delta)}
+            {"version": seq, "source": source, "recorded": stamp, "changes": stored_object(delta)}
             for seq, source, stamp, delta in db.execute(
                 "SELECT seq,source,recorded,delta FROM revisions ORDER BY seq"
             )
@@ -209,11 +218,7 @@ def edit(path, variant, patch):
     from .catalog import open_catalog
     from .validation import validated
 
-    if (
-        not isinstance(patch, dict)
-        or not patch
-        or patch.keys() - {"name", "summary", "tags", "aliases"}
-    ):
+    if not isinstance(patch, dict) or not patch or patch.keys() - EDITABLE:
         raise ValueError("Allowed manual fields: name, summary, tags, aliases")
     with open_catalog(path) as catalog:
         if variant not in catalog.cards:
@@ -224,7 +229,7 @@ def edit(path, variant, patch):
     with personal.database(path, write=True) as db:
         db.execute("BEGIN IMMEDIATE")
         old = db.execute("SELECT patch FROM edits WHERE variant=?", (variant,)).fetchone()
-        data = (json.loads(old[0]) if old else {}) | patch
+        data = (stored_patch(old[0]) if old else {}) | patch
         db.execute("INSERT OR REPLACE INTO edits VALUES (?,?)", (variant, encode(data)))
     return {"updated": variant}
 
@@ -242,8 +247,10 @@ def draft(path, raw):
 
 def queue(path):
     with personal.database(path) as db:
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE name='drafts'").fetchone():
+            return []
         return [
-            {"draft": seq, "card": json.loads(payload), "state": state, "reason": reason}
+            {"draft": seq, "card": stored_object(payload), "state": state, "reason": reason}
             for seq, payload, state, reason in db.execute(
                 "SELECT seq,payload,state,reason FROM drafts ORDER BY seq"
             )
@@ -260,7 +267,7 @@ def decide(path, seq, accept, reason):
         ).fetchone()
         if not row:
             raise ValueError("No pending draft")
-        card = json.loads(row[0])
+        card = stored_object(row[0])
         if accept:
             db.execute(
                 "INSERT INTO cards VALUES (?,?)",

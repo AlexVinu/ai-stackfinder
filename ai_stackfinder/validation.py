@@ -9,6 +9,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .formats import read_json, unique_fields
+
 AREAS = json.loads((Path(__file__).parent / "resources/areas.json").read_text(encoding="utf-8"))
 Text = Annotated[str, Field(min_length=1, pattern=r"\S")]
 URL = Annotated[str, Field(pattern=r"^https://[a-zA-Z0-9._-]+(?:/[^\s<>]*)?$")]
@@ -21,7 +23,7 @@ class StrictModel(BaseModel):
 
 class Evidence(StrictModel):
     source: URL
-    checked: str
+    checked: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$", json_schema_extra={"format": "date"})
     conditions: Text
     limitations: Text
 
@@ -49,6 +51,32 @@ class Relation(StrictModel):
 
 
 class Card(StrictModel):
+    model_config = ConfigDict(
+        json_schema_extra={
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "title": "AI StackFinder card v1",
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {"cost": {"enum": ["paid", "free"]}},
+                        "required": ["cost"],
+                    },
+                    "then": {
+                        "required": ["evidence"],
+                        "properties": {"evidence": {"type": "object"}},
+                    },
+                },
+                {
+                    "if": {"properties": {"id": {"pattern": "^private:"}}},
+                    "else": {"required": ["url"], "properties": {"url": {"type": "string"}}},
+                },
+                {
+                    "if": {"properties": {"mode": {"const": "cloud"}}, "required": ["mode"]},
+                    "then": {"properties": {"offline": {"not": {"const": True}}}},
+                },
+            ],
+        }
+    )
     id: Identifier
     name: Text
     summary: Text
@@ -61,7 +89,9 @@ class Card(StrictModel):
     deployment: Text | None = None
     smoke_test: Text | None = None
     kind: Text
-    areas: list[Text] = Field(min_length=1)
+    areas: list[Annotated[str, Field(json_schema_extra={"enum": sorted(AREAS)})]] = Field(
+        min_length=1
+    )
     tags: list[str] = []
     mode: Literal["unknown", "local", "cloud", "method", "server"] = "unknown"
     cost: Literal["unknown", "free", "conditional", "paid"] = "unknown"
@@ -114,15 +144,6 @@ def validated(records):
     return sorted(unique.values(), key=lambda row: row["id"])
 
 
-def unique_fields(pairs):
-    result = {}
-    for key, value in pairs:
-        if not isinstance(key, str) or key in result:
-            raise ValueError("Expected unique string field names")
-        result[key] = value
-    return result
-
-
 def read_cards(path):
     if path.suffix.lower() in (".yaml", ".yml"):
         import yaml
@@ -140,7 +161,7 @@ def read_cards(path):
             raise ValueError("Expected a YAML list")
     else:
         items = (
-            json.loads(line, object_pairs_hook=unique_fields)
+            read_json(line)
             for line in path.read_text(encoding="utf-8").splitlines()
             if line.strip()
         )

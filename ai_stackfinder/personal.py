@@ -1,38 +1,8 @@
 """Private cards and append-only observations. Never touched by public imports."""
 
 import json
-import sqlite3
-from contextlib import closing, contextmanager
 
-
-@contextmanager
-def database(path, *, write=False):
-    if write:
-        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        if not path.exists():
-            path.touch(mode=0o600, exist_ok=False)
-    uri = path.resolve().as_uri() + ("?mode=rw" if write else "?mode=ro")
-    with closing(sqlite3.connect(uri, uri=True)) as db:
-        if write:
-            db.executescript("""
-                CREATE TABLE IF NOT EXISTS revisions(
-                    seq INTEGER PRIMARY KEY, source TEXT NOT NULL, payload TEXT NOT NULL,
-                    delta TEXT NOT NULL, recorded TEXT DEFAULT CURRENT_TIMESTAMP
-                );
-                CREATE INDEX IF NOT EXISTS revisions_source ON revisions(source,seq);
-                CREATE TABLE IF NOT EXISTS edits(variant TEXT PRIMARY KEY,patch TEXT NOT NULL);
-                CREATE TABLE IF NOT EXISTS drafts(
-                    seq INTEGER PRIMARY KEY, payload TEXT NOT NULL,
-                    state TEXT DEFAULT 'pending',reason TEXT
-                );
-                CREATE TABLE IF NOT EXISTS cards(id TEXT PRIMARY KEY, payload TEXT NOT NULL);
-                CREATE TABLE IF NOT EXISTS observations(
-                    variant TEXT NOT NULL, kind TEXT NOT NULL, body TEXT NOT NULL,
-                    recorded TEXT DEFAULT CURRENT_TIMESTAMP
-                );
-            """)
-        with db:
-            yield db
+from .storage import database, stored_object
 
 
 def add(path, cards):
@@ -63,12 +33,38 @@ def cards(path):
     if path and path.exists():
         with database(path) as db:
             for (payload,) in db.execute("SELECT payload FROM cards ORDER BY id"):
-                yield json.loads(payload)
+                yield stored_object(payload)
 
 
 def export(path):
     with database(path) as db:
         for (payload,) in db.execute("SELECT payload FROM cards ORDER BY id"):
-            yield {"card": json.loads(payload)}
+            yield {"card": stored_object(payload)}
         for row in db.execute("SELECT variant,kind,body,recorded FROM observations ORDER BY rowid"):
             yield {"observation": dict(zip(("id", "kind", "body", "recorded"), row, strict=True))}
+
+
+def observations(path, ids, limit=20):
+    """Only on explicit request. Match stable IDs and never feed notes into eligibility."""
+    if not ids:
+        return []
+    with database(path) as db:
+        data = []
+        for variant, kind, body, stamp in db.execute(
+            "SELECT variant,kind,body,recorded FROM observations ORDER BY rowid DESC"
+        ):
+            if variant in ids:
+                data.append({"id": variant, "kind": kind, "body": body, "recorded": stamp})
+                if len(data) == limit:
+                    break
+        return data
+
+
+def visible_ids(response):
+    ids = {c["id"] for c in response.get("results", [])}
+    for role in response.get("roles", {}).values():
+        if role["selected"]:
+            ids.add(role["selected"]["id"])
+        ids.update(c["id"] for c in role.get("alternatives", []))
+        ids.update(item["card"]["id"] for item in role["owner_review"])
+    return ids

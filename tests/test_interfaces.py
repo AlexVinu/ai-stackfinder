@@ -77,3 +77,63 @@ def test_personal_cli(tmp_path):
     card, note = map(json.loads, exported.splitlines())
     assert card["card"]["id"] == note["observation"]["id"] == "private:mytool"
     assert note["observation"]["body"] == "worked"
+
+
+def test_mcp_sdk_offline(tmp_path):
+    pytest.importorskip("fastmcp")
+    from mcp.client import Client
+    from mcp.client.stdio import StdioServerParameters
+
+    # Install the audit hook before loading the application. No TCP, DNS or subprocess.
+    script = """import sys,runpy
+def deny(name,args):
+    if name in ('socket.connect','socket.getaddrinfo','socket.bind','subprocess.Popen','os.system'):
+        raise RuntimeError(name)
+sys.addaudithook(deny)
+sys.argv=['ai-stackfinder','mcp']
+runpy.run_module('ai_stackfinder',run_name='__main__')
+"""
+
+    async def verify():
+        params = StdioServerParameters(
+            command=sys.executable, args=["-c", script], cwd=ROOT, env={"HOME": str(tmp_path)}
+        )
+        async with Client(params) as client:
+            tools = await client.list_tools()
+            assert sorted(tool.name for tool in tools.tools) == ["plan", "search"]
+            result = await client.call_tool("search", {"query": "C#"})
+            assert result.structured_content == cli("search", "C#")
+            roles = {"db": "SQLite", "cloud": "Neon Launch"}
+            result = await client.call_tool("plan", {"roles": roles})
+            assert result.structured_content == cli("plan", json.dumps(roles))
+
+    asyncio.run(asyncio.wait_for(verify(), timeout=30))
+
+
+def test_notes_are_opt_in(tmp_path):
+    extra = ["--personal", str(tmp_path / "local.db")]
+    cli("note", "lang:42", "local-only", *extra)
+    assert "observations" not in cli("search", "C#", *extra)
+    assert cli("search", "C++", "--with-notes", *extra)["observations"] == []
+    reply = cli("plan", '{"language":"C#"}', "--with-notes", *extra)
+    assert reply["observations"][0]["body"] == "local-only"
+    assert reply["roles"]["language"]["selected"] is None
+
+
+def test_reject_duplicate_constraints():
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-S",
+            "-m",
+            "ai_stackfinder",
+            "plan",
+            '{"db":"SQLite"}',
+            "--requirements",
+            '{"offline":true,"offline":false}',
+        ],
+        capture_output=True,
+        check=False,
+        cwd=ROOT,
+    )
+    assert result.returncode == 2 and not result.stdout

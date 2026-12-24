@@ -8,8 +8,9 @@ from typing import Literal, Protocol
 
 from pydantic import Field
 
+from .formats import read_json
 from .planner import Requirements, plan
-from .validation import StrictModel, Text, unique_fields
+from .validation import StrictModel, Text
 
 
 class Adapter(Protocol):
@@ -72,7 +73,7 @@ Specification: """ + json.dumps(text, ensure_ascii=False)
     result = adapter(prompt).strip()
     if result.startswith("```json") and result.endswith("```"):
         result = result[7:-3].strip()
-    parsed = Interpretation.model_validate(json.loads(result, object_pairs_hook=unique_fields))
+    parsed = Interpretation.model_validate(read_json(result))
     roles = {}
     conditions = {}
     for fact in parsed.facts:

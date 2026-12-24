@@ -1,5 +1,5 @@
 from contextlib import closing
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 from hypothesis import given
@@ -54,7 +54,19 @@ def test_review(catalog, name, reason):
     assert reason in role["owner_review"][0]["reasons"]
 
 
-def test_local(catalog):
+@pytest.mark.parametrize("age", [0, 180, 181])
+def test_local(catalog, monkeypatch, age):
+    from ai_stackfinder import planner, updates
+
+    checked = date.fromisoformat(catalog.cards["verified:sqlite"]["evidence"]["checked"])
+
+    class SnapshotDate(date):
+        @classmethod
+        def today(cls):
+            return checked + timedelta(days=age)
+
+    monkeypatch.setattr(planner, "date", SnapshotDate)
+    monkeypatch.setattr(updates, "date", SnapshotDate)
     result = plan(
         catalog,
         {
@@ -64,6 +76,11 @@ def test_local(catalog):
         {"offline": True},
         limit=1,
     )
+    if age > 180:
+        assert not result["complete"]
+        assert result["roles"]["search"]["selected"] is None
+        assert result["roles"]["search"]["owner_review"][0]["reasons"] == ["stale"]
+        return
     assert result["complete"]
     assert result["compatibility"] == "unverified"
     assert [r["selected"]["id"] for r in result["roles"].values()] == [

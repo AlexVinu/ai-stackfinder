@@ -1,0 +1,920 @@
+{
+  "cases": [
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:csv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "billing",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 115.549,
+      "tokens": 236,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:csv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "billing",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 128.481,
+      "tokens": 249,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:csv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "billing",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 94.517,
+      "tokens": 185,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tsv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "inventory",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 122.382,
+      "tokens": 251,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tsv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "inventory",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 80.516,
+      "tokens": 156,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tsv",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "inventory",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 118.855,
+      "tokens": 238,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:pipe",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "events",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 79.765,
+      "tokens": 155,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:pipe",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "events",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 117.044,
+      "tokens": 237,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:pipe",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "events",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 122.893,
+      "tokens": 250,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:json",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "service",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 116.339,
+      "tokens": 233,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:json",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "service",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 122.136,
+      "tokens": 244,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:json",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "service",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 89.616,
+      "tokens": 180,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:toml",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "desktop",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 121.514,
+      "tokens": 247,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:toml",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "desktop",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 79.602,
+      "tokens": 153,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:toml",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "desktop",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 117.685,
+      "tokens": 236,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:ini",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "legacy",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 79.926,
+      "tokens": 154,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:ini",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "legacy",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 117.446,
+      "tokens": 237,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:ini",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "legacy",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 148.888,
+      "tokens": 248,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "jobs",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 119.845,
+      "tokens": 238,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "jobs",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 144.042,
+      "tokens": 245,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "jobs",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 92.909,
+      "tokens": 181,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:lifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "undo",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 120.606,
+      "tokens": 245,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:lifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "undo",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 81.316,
+      "tokens": 150,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:lifo",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "undo",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 116.347,
+      "tokens": 238,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:priority",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "scheduler",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 79.231,
+      "tokens": 150,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:priority",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "scheduler",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 115.319,
+      "tokens": 238,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:priority",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "scheduler",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 119.642,
+      "tokens": 245,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:zip",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "reports",
+      "cohort": "transfer",
+      "mode": "search",
+      "ms": 122.418,
+      "tokens": 232,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:zip",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "reports",
+      "cohort": "transfer",
+      "mode": "notes",
+      "ms": 760.342,
+      "tokens": 241,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:zip",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "reports",
+      "cohort": "transfer",
+      "mode": "stackfinder",
+      "ms": 119.086,
+      "tokens": 177,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "backup",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 138.888,
+      "tokens": 245,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "backup",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 97.427,
+      "tokens": 152,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tar",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "backup",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 118.765,
+      "tokens": 236,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tgz",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "logs",
+      "cohort": "changed",
+      "mode": "stackfinder",
+      "ms": 90.571,
+      "tokens": 153,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tgz",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "logs",
+      "cohort": "changed",
+      "mode": "search",
+      "ms": 117.895,
+      "tokens": 237,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:tgz",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "logs",
+      "cohort": "changed",
+      "mode": "notes",
+      "ms": 157.543,
+      "tokens": 246,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:exact",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "contacts",
+      "cohort": "new",
+      "mode": "search",
+      "ms": 122.338,
+      "tokens": 234,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:exact",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "contacts",
+      "cohort": "new",
+      "mode": "notes",
+      "ms": 116.737,
+      "tokens": 234,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:exact",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "contacts",
+      "cohort": "new",
+      "mode": "stackfinder",
+      "ms": 104.782,
+      "tokens": 170,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fts",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "notes",
+      "cohort": "new",
+      "mode": "notes",
+      "ms": 169.328,
+      "tokens": 233,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fts",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "notes",
+      "cohort": "new",
+      "mode": "stackfinder",
+      "ms": 88.267,
+      "tokens": 169,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:fts",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "notes",
+      "cohort": "new",
+      "mode": "search",
+      "ms": 115.788,
+      "tokens": 233,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:prefix",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "autocomplete",
+      "cohort": "new",
+      "mode": "stackfinder",
+      "ms": 86.948,
+      "tokens": 169,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:prefix",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "autocomplete",
+      "cohort": "new",
+      "mode": "search",
+      "ms": 115.974,
+      "tokens": 233,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:prefix",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "autocomplete",
+      "cohort": "new",
+      "mode": "notes",
+      "ms": 117.654,
+      "tokens": 233,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:utf8",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "mail",
+      "cohort": "new",
+      "mode": "search",
+      "ms": 138.302,
+      "tokens": 247,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:utf8",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "mail",
+      "cohort": "new",
+      "mode": "notes",
+      "ms": 121.438,
+      "tokens": 247,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:utf8",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "mail",
+      "cohort": "new",
+      "mode": "stackfinder",
+      "ms": 447.454,
+      "tokens": 183,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:utf16",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "device",
+      "cohort": "new",
+      "mode": "notes",
+      "ms": 187.022,
+      "tokens": 251,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:utf16",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "device",
+      "cohort": "new",
+      "mode": "stackfinder",
+      "ms": 99.834,
+      "tokens": 187,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:utf16",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "device",
+      "cohort": "new",
+      "mode": "search",
+      "ms": 121.778,
+      "tokens": 251,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:latin",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "legacy-text",
+      "cohort": "new",
+      "mode": "stackfinder",
+      "ms": 98.307,
+      "tokens": 184,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:latin",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "legacy-text",
+      "cohort": "new",
+      "mode": "search",
+      "ms": 221.947,
+      "tokens": 248,
+      "unused": 0
+    },
+    {
+      "accepted": true,
+      "attempts": [
+        {
+          "id": "private:latin",
+          "passed": true,
+          "violation": false
+        }
+      ],
+      "case": "legacy-text",
+      "cohort": "new",
+      "mode": "notes",
+      "ms": 119.321,
+      "tokens": 248,
+      "unused": 0
+    }
+  ],
+  "maintenance_ms": {
+    "create": 6.919208,
+    "notes": 1.6545,
+    "repeat": 0.336375
+  },
+  "summary": {
+    "notes": {
+      "cohorts": {
+        "changed": 8,
+        "new": 6,
+        "transfer": 4
+      },
+      "first": 18,
+      "n": 18,
+      "passed": 18,
+      "successful_median_ms": 122.6375,
+      "successful_median_tokens": 245.5,
+      "tokens_total": 4402,
+      "unused": 0,
+      "violations": 0
+    },
+    "search": {
+      "cohorts": {
+        "changed": 8,
+        "new": 6,
+        "transfer": 4
+      },
+      "first": 18,
+      "n": 18,
+      "passed": 18,
+      "successful_median_ms": 117.78999999999999,
+      "successful_median_tokens": 237.0,
+      "tokens_total": 4282,
+      "unused": 0,
+      "violations": 0
+    },
+    "stackfinder": {
+      "cohorts": {
+        "changed": 8,
+        "new": 6,
+        "transfer": 4
+      },
+      "first": 18,
+      "n": 18,
+      "passed": 18,
+      "successful_median_ms": 90.0935,
+      "successful_median_tokens": 169.0,
+      "tokens_total": 3008,
+      "unused": 0,
+      "violations": 0
+    }
+  }
+}

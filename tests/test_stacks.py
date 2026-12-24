@@ -143,3 +143,29 @@ def test_semantic_index(tmp_path, monkeypatch):
     assert count() == 0
     monkeypatch.setattr(semantic, "SCHEMA", "next")
     assert count() == 1
+
+
+@pytest.mark.parametrize("kind", ["personal", "legacy", "other", "different-layout"])
+def test_cache_rejects_unrelated_databases(tmp_path, kind):
+    import sqlite3
+
+    from ai_stackfinder import personal, semantic, storage
+
+    path = tmp_path / "existing.sqlite"
+    if kind == "personal":
+        personal.observe(path, "verified:sqlite", "test", "preserve this")
+    else:
+        with closing(sqlite3.connect(path)) as db, db:
+            if kind == "legacy":
+                for statement in storage.DDL[:2]:
+                    db.execute(statement)
+            elif kind == "other":
+                db.execute("CREATE TABLE unrelated(note TEXT)")
+            else:
+                db.execute("CREATE TABLE embeddings(id TEXT)")
+    before = path.read_bytes()
+    with pytest.raises(ValueError, match="E5 cache"):
+        semantic.index({"private:a": row("a")}, path, None, "mock")
+    assert before == path.read_bytes()
+    if kind == "personal":
+        assert next(personal.export(path))["observation"]["body"] == "preserve this"
