@@ -2,8 +2,9 @@
 
 import os
 
+from .assessment import assessment, optimize
 from .catalog import open_catalog
-from .guidance import assess_roles, search_roles
+from .guidance import search_roles
 from .planner import plan
 
 
@@ -55,9 +56,31 @@ def serve(model=None, cache=None):
             )
 
         @server.tool(name="assess", annotations=hints)
-        async def evaluate(roles: dict, requirements: dict | None = None) -> dict:
-            """Map roles to {ids:[...],needs?,kind?,area?,python_version?,resolution?}. Unknown properties and spending require review. No external actions."""
-            return assess_roles(catalog, roles, requirements)
+        async def evaluate(
+            roles: dict,
+            requirements: dict | None = None,
+            existing: list[str] | None = None,
+            only_existing: StrictBool = False,
+            criteria: list[dict] | None = None,
+            limit: StrictInt = 3,
+            migration: dict | None = None,
+        ) -> dict:
+            """Map roles to {ids:[...],needs?,wants?,kind?,area?,python_version?,resolution?} or send plan queries. Inspect evidence, unknowns, owner decisions and migration costs. No external actions."""
+            return assessment(
+                catalog, roles, requirements, existing, only_existing, criteria, limit, migration
+            )
+
+        @server.tool(name="compare", annotations=hints)
+        async def compare(
+            roles: dict,
+            requirements: dict | None = None,
+            existing: list[str] | None = None,
+            only_existing: StrictBool = False,
+            criteria: list[dict] | None = None,
+            limit: StrictInt = 3,
+        ) -> dict:
+            """Compare explicit shortlists. Ordered criteria require comparable values {role,label,direction:'min'|'max',values:{id:number}}. No payment or execution."""
+            return optimize(catalog, roles, requirements, existing, only_existing, criteria, limit)
 
         @server.tool(name="plan", annotations=hints)
         async def build(

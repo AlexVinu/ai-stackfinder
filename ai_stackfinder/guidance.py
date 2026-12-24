@@ -215,7 +215,8 @@ def assess_roles(catalog, roles, requirements=None):
         if (
             not isinstance(spec, dict)
             or "ids" not in spec
-            or spec.keys() - {"ids", "needs", "kind", "area", "python_version", "resolution"}
+            or spec.keys()
+            - {"ids", "needs", "wants", "kind", "area", "python_version", "resolution"}
         ):
             raise ValueError("Provide a shortlist for each role")
         names(spec["ids"], 15)

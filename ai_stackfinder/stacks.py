@@ -74,6 +74,7 @@ def summary(chosen, existing, scenario):
         ]
         verified = any(
             link["kind"] == "tested"
+            and link.get("test")
             and x.get("version")
             and y.get("version")
             and link.get("version") == x["version"]

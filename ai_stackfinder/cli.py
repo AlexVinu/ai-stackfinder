@@ -30,6 +30,11 @@ def parser():
     assess.add_argument("roles", type=read_json)
     assess.add_argument("--requirements", type=read_json)
     assess.add_argument("--personal", type=Path)
+    assess.add_argument("--existing", type=read_json)
+    assess.add_argument("--only-existing", action="store_true")
+    assess.add_argument("--criteria", type=read_json)
+    assess.add_argument("--migration", type=read_json)
+    assess.add_argument("--limit", type=int, default=3)
     build = commands.add_parser("plan", help="Check a JSON object mapping role names to queries")
     build.add_argument("roles", type=read_json)
     build.add_argument("--requirements", type=read_json, default={})
@@ -139,10 +144,21 @@ def run(args):
                 propose(catalog, args.file.read_text(encoding="utf-8"), adapter, args.requirements)
             )
     elif args.command == "assess":
-        from .guidance import assess_roles
+        from .assessment import assessment
 
         with open_catalog(args.personal) as catalog:
-            emit(assess_roles(catalog, args.roles, args.requirements))
+            emit(
+                assessment(
+                    catalog,
+                    args.roles,
+                    args.requirements,
+                    args.existing,
+                    args.only_existing,
+                    args.criteria,
+                    args.limit,
+                    args.migration,
+                )
+            )
     elif args.command == "example":
         from .examples import record
 
