@@ -38,11 +38,19 @@ def test_stdio(monkeypatch):
         )
         async with Client(transport) as client:
             tools = await client.list_tools()
-            assert sorted(tool.name for tool in tools) == ["plan", "search"]
+            assert sorted(tool.name for tool in tools) == ["assess", "plan", "search"]
             assert all(tool.annotations.read_only_hint for tool in tools)
             for query in ("C++", "база данных", "xyznonexistent"):
                 reply = await client.call_tool("search", {"query": query, "limit": 2})
                 assert reply.data == cli("search", query, "--limit", "2")
+            roles = {"build": {"query": "MCP server", "kind": "library"}, "absent": "NotHereQxy723"}
+            report = (await client.call_tool("search", {"roles": roles})).data["roles"]
+            assert report["build"]["results"][0]["name"] == "FastMCP"
+            assert report["absent"]["external_search"]["action"] == "find_alternatives"
+            ids = {"x": {"ids": ["project:iroh"], "needs": ["hypothetical"]}}
+            detail = (await client.call_tool("assess", {"roles": ids})).data
+            assert detail == cli("assess", json.dumps(ids))
+            assert detail["roles"]["x"]["external_search"]["action"] == "verify_candidate"
             terms = await client.call_tool(
                 "search", {"query": "embedded SQL database", "terms": True}
             )
@@ -100,7 +108,7 @@ runpy.run_module('ai_stackfinder',run_name='__main__')
         )
         async with Client(params) as client:
             tools = await client.list_tools()
-            assert sorted(tool.name for tool in tools.tools) == ["plan", "search"]
+            assert sorted(tool.name for tool in tools.tools) == ["assess", "plan", "search"]
             result = await client.call_tool("search", {"query": "C#"})
             assert result.structured_content == cli("search", "C#")
             roles = {"db": "SQLite", "cloud": "Neon Launch"}

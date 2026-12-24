@@ -225,6 +225,7 @@ def edit(path, variant, patch):
             raise ValueError("Unknown variant")
         card = catalog.cards[variant].copy()
     card.pop("source_key", None)
+    card.pop("classification", None)
     validated([card | patch])
     with personal.database(path, write=True) as db:
         db.execute("BEGIN IMMEDIATE")

@@ -22,6 +22,14 @@ def parser():
     search.add_argument("--terms", action="store_true")
     search.add_argument("--kind")
     search.add_argument("--area")
+    search.add_argument("--requirements", type=read_json)
+    search.add_argument("--needs", type=read_json)
+    search.add_argument("--python-version")
+    search.add_argument("--resolution", type=read_json)
+    assess = commands.add_parser("assess", help="Assess explicit shortlists by role")
+    assess.add_argument("roles", type=read_json)
+    assess.add_argument("--requirements", type=read_json)
+    assess.add_argument("--personal", type=Path)
     build = commands.add_parser("plan", help="Check a JSON object mapping role names to queries")
     build.add_argument("roles", type=read_json)
     build.add_argument("--requirements", type=read_json, default={})
@@ -63,6 +71,7 @@ def parser():
     example.add_argument("--confirm")
     add = commands.add_parser("add", help="Import private JSONL or YAML cards")
     add.add_argument("file", type=Path)
+    add.add_argument("--preview", action="store_true")
     note = commands.add_parser("note", help="Record a private observation")
     note.add_argument("variant")
     note.add_argument("body")
@@ -129,6 +138,11 @@ def run(args):
             emit(
                 propose(catalog, args.file.read_text(encoding="utf-8"), adapter, args.requirements)
             )
+    elif args.command == "assess":
+        from .guidance import assess_roles
+
+        with open_catalog(args.personal) as catalog:
+            emit(assess_roles(catalog, args.roles, args.requirements))
     elif args.command == "example":
         from .examples import record
 
@@ -144,7 +158,14 @@ def run(args):
     elif args.command == "add":
         from .validation import read_cards
 
-        emit(personal.add(args.personal, read_cards(args.file)))
+        rows = read_cards(args.file)
+        if args.preview:
+            from .identity import inspect_cards
+
+            with open_catalog(args.personal) as catalog:
+                emit({"rows": inspect_cards(catalog.cards, rows), "saved": False})
+        else:
+            emit(personal.add(args.personal, rows))
     elif args.command == "export":
         for row in personal.export(args.personal):
             emit(row)
@@ -161,7 +182,16 @@ def run(args):
         with open_catalog(args.personal, args.dictionary) as catalog:
             if args.command == "search":
                 result = catalog.search(
-                    args.query, args.limit, args.fuzzy, args.terms, kind=args.kind, area=args.area
+                    args.query,
+                    args.limit,
+                    args.fuzzy,
+                    args.terms,
+                    kind=args.kind,
+                    area=args.area,
+                    requirements=args.requirements,
+                    needs=args.needs,
+                    python_version=args.python_version,
+                    resolution=args.resolution,
                 )
             else:
                 result = plan(

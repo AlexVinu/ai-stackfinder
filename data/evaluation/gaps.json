@@ -1,0 +1,54 @@
+{
+  "snapshot": "7cadaf20a6f4a4dc4c12dc4d1b8bfbfb41f5756cbe94a6a3cc81e7663178e061",
+  "tune": [
+    {
+      "threshold": 0.2,
+      "requests": 116,
+      "gaps": 65,
+      "missed": 39,
+      "excess": 0
+    },
+    {
+      "threshold": 0.33,
+      "requests": 116,
+      "gaps": 65,
+      "missed": 30,
+      "excess": 5
+    },
+    {
+      "threshold": 0.5,
+      "requests": 116,
+      "gaps": 65,
+      "missed": 19,
+      "excess": 10
+    },
+    {
+      "threshold": 0.67,
+      "requests": 116,
+      "gaps": 65,
+      "missed": 5,
+      "excess": 27
+    },
+    {
+      "threshold": 0.8,
+      "requests": 116,
+      "gaps": 65,
+      "missed": 1,
+      "excess": 33
+    },
+    {
+      "threshold": 1.0,
+      "requests": 116,
+      "gaps": 65,
+      "missed": 1,
+      "excess": 39
+    }
+  ],
+  "test": {
+    "threshold": 0.5,
+    "requests": 48,
+    "gaps": 18,
+    "missed": 3,
+    "excess": 14
+  }
+}

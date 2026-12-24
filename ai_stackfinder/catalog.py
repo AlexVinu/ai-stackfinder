@@ -8,7 +8,7 @@ from itertools import chain
 from pathlib import Path
 
 from . import personal
-from .retrieval import grouped, inferred_kinds, phrases_for
+from .retrieval import inferred_kinds, phrases_for
 from .updates import effective
 
 ROOT = Path(__file__).parent / "resources"
@@ -16,8 +16,6 @@ ROOT = Path(__file__).parent / "resources"
 
 def public_cards(root=ROOT):
     identities = json.loads((root / "identities.json").read_text(encoding="utf-8"))
-    overlay = root / "components.json"
-    components = json.loads(overlay.read_text(encoding="utf-8")) if overlay.exists() else {}
     for path in sorted((root / "catalog").glob("*.jsonl")):
         with path.open(encoding="utf-8") as file:
             for line in file:
@@ -26,13 +24,6 @@ def public_cards(root=ROOT):
                 variant = identities.get(key, key)
                 if variant.startswith("private:"):
                     raise ValueError("Reserved namespace")
-                profile = components.get(key)
-                if profile and card["name"] == profile["name"]:
-                    card.update(
-                        kind=profile["kind"],
-                        tags=list(dict.fromkeys(card["tags"] + profile["tags"])),
-                        classification=profile,
-                    )
                 yield dict(card, id=variant, source_key=key)
 
 
@@ -83,8 +74,17 @@ class Catalog:
             CREATE INDEX exact ON names(folded);
             CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, name, labels, summary);
         """)
+        components = json.loads((ROOT / "components.json").read_text(encoding="utf-8"))
         for row in records:
             key = row["id"]
+            profile = components.get(row.get("source_key"))
+            if profile and row["name"] == profile["name"] and "features" not in row:
+                row = dict(
+                    row,
+                    kind=profile["kind"],
+                    tags=list(dict.fromkeys(row["tags"] + profile["tags"])),
+                    classification=profile,
+                )
             if key in self.cards:
                 raise ValueError(f"Duplicate variant {key}")
             self.cards[key] = row
@@ -205,30 +205,38 @@ class Catalog:
             info["fallback"] = self.fallback
         return accepted, filtered, info
 
-    def search(self, query, limit=10, fuzzy=False, terms=False, *, kind=None, area=None):
+    def search(
+        self,
+        query,
+        limit=10,
+        fuzzy=False,
+        terms=False,
+        *,
+        kind=None,
+        area=None,
+        requirements=None,
+        needs=None,
+        python_version=None,
+        resolution=None,
+    ):
+        from .guidance import search_one
+
         check_query(query, limit)
         if type(fuzzy) is not bool:
             raise ValueError("fuzzy must be boolean")
-        rows, _, info = self.candidates(query, kind=kind, area=area, terms=terms)
-        hits = []
-        for card, match in grouped(rows):
-            hits.append(dict(card, match=match))
-            if len(hits) == limit:
-                break
-        hints = []
-        if fuzzy and not hits:
-            from rapidfuzz import fuzz, process
-
-            choices = sorted(
-                {name for (name,) in self.db.execute("SELECT DISTINCT folded FROM names")}
-            )
-            hints = [
-                name
-                for name, _, _ in process.extract(
-                    query.strip().casefold(), choices, scorer=fuzz.ratio, score_cutoff=75, limit=3
-                )
-            ]
-        return {"results": hits, "suggestions": hints, "retrieval": info}
+        return search_one(
+            self,
+            query,
+            limit,
+            fuzzy,
+            terms,
+            kind,
+            area,
+            requirements,
+            needs,
+            python_version,
+            resolution,
+        )
 
 
 def open_catalog(personal_path=None, dictionary=None):
