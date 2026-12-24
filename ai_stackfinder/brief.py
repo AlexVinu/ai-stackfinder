@@ -28,7 +28,7 @@ class Interpretation(StrictModel):
     facts: list[Fact] = Field(min_length=1, max_length=64)
 
 
-def mlx_adapter(directory):
+def mlx_adapter(directory, *, max_tokens=900):
     """Inference only, on an existing local model. Never load model-specific Python."""
     import os
 
@@ -50,7 +50,7 @@ def mlx_adapter(directory):
             add_generation_prompt=True,
             enable_thinking=False,
         )
-        return generate(model, tokenizer, prompt=tokens, max_tokens=900, verbose=False)
+        return generate(model, tokenizer, prompt=tokens, max_tokens=max_tokens, verbose=False)
 
     return complete
 

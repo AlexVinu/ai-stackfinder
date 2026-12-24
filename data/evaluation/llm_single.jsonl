@@ -1,0 +1,17 @@
+{"project": "caio", "known": ["raw-0", null, null, null, null, null, null, null], "new": [null, null, null, null, null, null, null, "lzma-5"]}
+{"project": "exceptiongroup", "known": [null, null, null, "raw-0", null, null, null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "jsonref", "known": ["raw-0", "raw-0", null, null, null, "raw-0", null, "raw-0"], "new": [null, null, null, null, null, null, null, null]}
+{"project": "jsonschema-path", "known": ["raw-0", null, null, null, null, "raw-0", "raw-0", "raw-0"], "new": [null, null, null, null, null, null, null, null]}
+{"project": "mcp", "known": [null, null, null, null, "raw-0", "raw-0", null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "mdurl", "known": ["raw-0", null, "raw-0", null, null, null, null, "raw-0"], "new": ["gzip-1", null, null, null, null, "gzip-9", null, null]}
+{"project": "openapi-pydantic", "known": [null, null, null, null, null, null, null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "opentelemetry-api", "known": ["raw-0", null, null, "raw-0", null, null, null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "pathable", "known": ["raw-0", "raw-0", null, null, null, null, null, "zlib-6"], "new": [null, null, null, null, null, null, null, null]}
+{"project": "pydantic-settings", "known": [null, null, null, null, null, null, null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "pytest", "known": [null, null, null, null, null, null, null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "python-dotenv", "known": ["raw-0", null, null, null, null, null, "raw-0", null], "new": [null, null, null, null, null, null, "lzma-1", null]}
+{"project": "setuptools", "known": ["raw-0", "raw-0", null, null, null, null, null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "sse-starlette", "known": [null, null, "raw-0", "raw-0", null, null, "raw-0", null], "new": [null, null, null, "gzip-1", null, null, null, null]}
+{"project": "typing-inspection", "known": [null, null, null, null, null, null, null, null], "new": [null, null, null, null, null, null, null, null]}
+{"project": "watchfiles", "known": ["raw-0", null, null, null, null, null, null, null], "new": [null, null, null, null, "lzma-1", null, null, null]}
+{"project": "websockets", "known": ["raw-0", null, null, null, null, null, null, null], "new": [null, null, null, null, null, null, null, null]}

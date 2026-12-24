@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-stackfinder"
-version = "0.3.0"
+version = "0.4.0"
 requires-python = ">=3.11"
 description = "Local catalog and cost-aware stack planning for humans and AI agents"
 readme = "README.md"
@@ -18,6 +18,7 @@ train = ["numpy>=2,<3", "torch>=2.6,<3"]
 mlx = ["mlx-lm==0.32.2; sys_platform == 'darwin' and platform_machine == 'arm64'", "pydantic>=2,<3"]
 planning = ["packaging>=24", "pydantic>=2,<3"]
 semantic = ["sentence-transformers>=5,<6", "transformers>=4.50,<5", "scikit-learn>=1.6,<2", "numpy>=2,<3", "torch>=2.6,<3"]
+ranking = ["catboost>=1.2,<2", "scikit-learn>=1.6,<2", "torch>=2.6,<3", "numpy>=2,<3"]
 solver = ["ortools>=9.12,<10"]
 fuzzy = ["rapidfuzz>=3,<4"]
 importers = ["PyYAML>=6,<7", "pydantic>=2,<3", "markdown-it-py>=3,<5", "rapidfuzz>=3,<4"]

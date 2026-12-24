@@ -1,0 +1,17 @@
+{"project": "caio", "known": ["raw-0", "raw-0", "lzma-0", "zlib-1", "bz2-1", "bz2-1", "bz2-9", "bz2-9"], "new": ["bz2-5", "lzma-1", "lzma-1", "bz2-5", "gzip-1", "gzip-9", "gzip-6", "lzma-5"]}
+{"project": "exceptiongroup", "known": ["bz2-9", "raw-0", "lzma-0", "raw-0", "lzma-0", "raw-0", "lzma-6", "lzma-0"], "new": ["zlib-8", "lzma-5", "lzma-1", "bz2-5", "gzip-9", "lzma-1", "lzma-5", "zlib-4"]}
+{"project": "jsonref", "known": ["raw-0", "raw-0", "zlib-1", "lzma-6", "lzma-3", "raw-0", "raw-0", "raw-0"], "new": ["gzip-9", "gzip-6", "zlib-8", "lzma-1", "zlib-4", "gzip-1", "lzma-5", "lzma-1"]}
+{"project": "jsonschema-path", "known": ["raw-0", "zlib-9", "raw-0", "zlib-1", "bz2-6", "raw-0", "raw-0", "raw-0"], "new": ["gzip-9", "zlib-8", "bz2-5", "gzip-6", "gzip-6", "lzma-1", "gzip-9", "lzma-5"]}
+{"project": "mcp", "known": ["lzma-3", "lzma-3", "zlib-6", "bz2-9", "raw-0", "raw-0", "zlib-9", "raw-0"], "new": ["gzip-6", "bz2-5", "lzma-1", "zlib-4", "zlib-4", "gzip-1", "gzip-1", "gzip-9"]}
+{"project": "mdurl", "known": ["raw-0", "bz2-9", "raw-0", "zlib-1", "raw-0", "raw-0", "raw-0", "raw-0"], "new": ["gzip-1", "zlib-8", "gzip-9", "zlib-4", "gzip-6", "gzip-9", "zlib-4", "gzip-6"]}
+{"project": "openapi-pydantic", "known": ["raw-0", "zlib-6", "lzma-3", "raw-0", "lzma-0", "lzma-3", "zlib-9", "lzma-6"], "new": ["gzip-9", "lzma-1", "gzip-1", "lzma-5", "bz2-5", "lzma-5", "gzip-6", "gzip-6"]}
+{"project": "opentelemetry-api", "known": ["raw-0", "lzma-3", "lzma-3", "raw-0", "lzma-3", "raw-0", "raw-0", "bz2-9"], "new": ["bz2-5", "lzma-5", "zlib-4", "gzip-1", "gzip-1", "bz2-5", "bz2-5", "gzip-9"]}
+{"project": "pathable", "known": ["raw-0", "raw-0", "lzma-0", "raw-0", "lzma-6", "zlib-9", "zlib-6", "zlib-6"], "new": ["gzip-9", "lzma-5", "bz2-5", "lzma-5", "gzip-6", "zlib-4", "zlib-4", "gzip-9"]}
+{"project": "pydantic-settings", "known": ["zlib-6", "bz2-1", "raw-0", "lzma-6", "raw-0", "zlib-1", "zlib-6", "bz2-1"], "new": ["bz2-5", "zlib-4", "zlib-8", "gzip-9", "gzip-6", "bz2-5", "gzip-9", "lzma-1"]}
+{"project": "pytest", "known": ["bz2-9", "raw-0", "lzma-6", "zlib-9", "zlib-9", "bz2-9", "raw-0", "zlib-6"], "new": ["zlib-4", "gzip-9", "zlib-8", "gzip-1", "lzma-1", "gzip-9", "lzma-1", "gzip-9"]}
+{"project": "python-dotenv", "known": ["raw-0", "bz2-1", "lzma-6", "bz2-6", "zlib-9", "bz2-1", "raw-0", "bz2-6"], "new": ["zlib-8", "gzip-9", "lzma-5", "zlib-4", "bz2-5", "zlib-8", "lzma-1", "lzma-5"]}
+{"project": "setuptools", "known": ["raw-0", "raw-0", "zlib-1", "raw-0", "lzma-0", "lzma-3", "lzma-3", "lzma-3"], "new": ["gzip-6", "lzma-1", "lzma-1", "bz2-5", "gzip-6", "zlib-4", "gzip-1", "gzip-1"]}
+{"project": "sse-starlette", "known": ["zlib-6", "zlib-6", "raw-0", "raw-0", "zlib-9", "zlib-1", "raw-0", "raw-0"], "new": ["zlib-8", "bz2-5", "lzma-1", "gzip-1", "lzma-5", "gzip-6", "lzma-1", "gzip-6"]}
+{"project": "typing-inspection", "known": ["zlib-1", "bz2-6", "zlib-6", "raw-0", "lzma-3", "zlib-6", "raw-0", "raw-0"], "new": ["lzma-5", "bz2-5", "lzma-1", "zlib-8", "gzip-6", "bz2-5", "zlib-4", "bz2-5"]}
+{"project": "watchfiles", "known": ["raw-0", "zlib-1", "zlib-9", "lzma-6", "bz2-1", "lzma-6", "raw-0", "lzma-0"], "new": ["lzma-1", "gzip-1", "gzip-1", "zlib-8", "lzma-1", "bz2-5", "lzma-5", "lzma-1"]}
+{"project": "websockets", "known": ["raw-0", "bz2-1", "raw-0", "raw-0", "raw-0", "bz2-9", "raw-0", "zlib-6"], "new": ["bz2-5", "lzma-1", "bz2-5", "bz2-5", "zlib-8", "bz2-5", "lzma-1", "lzma-1"]}

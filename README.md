@@ -84,3 +84,5 @@ diff runs/torch/benchmark.json runs/numpy/benchmark.json
 [Обновление снимков, черновики и сверка источников](docs/updates.ru.md)
 
 [Семантический поиск, разбор ТЗ и сравнение наборов](docs/planning.ru.md)
+
+[Измерения и сравнение моделей выбора](docs/ranking.ru.md)
