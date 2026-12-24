@@ -68,6 +68,8 @@ def parser():
     server = commands.add_parser("mcp", help="Serve public data over stdio")
     server.add_argument("--model", type=Path)
     server.add_argument("--cache", type=Path)
+    server.add_argument("--profile", type=Path)
+    server.add_argument("--approval", type=Path)
     example = commands.add_parser(
         "example", help="Review a single anonymized example before saving locally"
     )
@@ -120,7 +122,7 @@ def run(args):
     elif args.command == "mcp":
         from .server import serve
 
-        serve(args.model, args.cache)
+        serve(args.model, args.cache, args.profile, args.approval)
     elif args.command == "semantic":
         from .catalog import check_query
         from .semantic import index, load_model, retrieve

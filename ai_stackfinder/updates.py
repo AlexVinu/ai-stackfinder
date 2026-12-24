@@ -235,15 +235,22 @@ def edit(path, variant, patch):
     return {"updated": variant}
 
 
-def draft(path, raw):
+def validate_draft(raw):
     from .validation import validated
 
     if not isinstance(raw, dict) or not str(raw.get("id", "")).startswith("private:"):
         raise ValueError("Drafts require private:<key>")
-    card = validated([raw])[0]
+    return validated([raw])[0]
+
+
+def insert_draft(db, card):
+    return db.execute("INSERT INTO drafts(payload) VALUES (?)", (encode(card),)).lastrowid
+
+
+def draft(path, raw):
+    card = validate_draft(raw)
     with personal.database(path, write=True) as db:
-        cursor = db.execute("INSERT INTO drafts(payload) VALUES (?)", (encode(card),))
-        return {"draft": cursor.lastrowid}
+        return {"draft": insert_draft(db, card)}
 
 
 def queue(path):
@@ -263,17 +270,21 @@ def decide(path, seq, accept, reason):
         raise ValueError("Provide the reason for this decision")
     with personal.database(path, write=True) as db:
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute(
-            "SELECT payload FROM drafts WHERE seq=? AND state='pending'", (seq,)
-        ).fetchone()
-        if not row:
-            raise ValueError("No pending draft")
-        card = stored_object(row[0])
-        if accept:
-            db.execute(
-                "INSERT INTO cards VALUES (?,?)",
-                (card["id"], json.dumps(card, sort_keys=True, ensure_ascii=False)),
-            )
-        state = "accepted" if accept else "rejected"
-        db.execute("UPDATE drafts SET state=?,reason=? WHERE seq=?", (state, reason, seq))
-        return {"draft": seq, "state": state}
+        return resolve_draft(db, seq, accept, reason)
+
+
+def resolve_draft(db, seq, accept, reason):
+    row = db.execute(
+        "SELECT payload FROM drafts WHERE seq=? AND state='pending'", (seq,)
+    ).fetchone()
+    if not row:
+        raise ValueError("No pending draft")
+    card = stored_object(row[0])
+    if accept:
+        db.execute(
+            "INSERT INTO cards VALUES (?,?)",
+            (card["id"], json.dumps(card, sort_keys=True, ensure_ascii=False)),
+        )
+    state = "accepted" if accept else "rejected"
+    db.execute("UPDATE drafts SET state=?,reason=? WHERE seq=?", (state, reason, seq))
+    return {"draft": seq, "state": state}

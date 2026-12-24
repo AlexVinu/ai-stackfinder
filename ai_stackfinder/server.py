@@ -1,6 +1,7 @@
-"""Read-only public tools. No user-controlled filesystem paths or network transports."""
+"""Public by default. Local approval for each private batch. No user-controlled filesystem paths or network transports."""
 
 import os
+from pathlib import Path
 
 from .assessment import assessment, optimize
 from .catalog import open_catalog
@@ -8,7 +9,13 @@ from .guidance import search_roles
 from .planner import plan
 
 
-def serve(model=None, cache=None):
+def serve(model=None, cache=None, profile=None, approval=None):
+    if approval is not None and profile is None:
+        raise ValueError("--approval requires --profile")
+    paths = [Path(p) for p in (profile, approval, cache) if p is not None]
+    if len({p.resolve() for p in paths}) != len(paths) or any(p.is_symlink() for p in paths):
+        raise ValueError("Choose distinct non-symlink profile, approval and cache files")
+    os.environ["FASTMCP_ENV_FILE"] = os.devnull
     os.environ["FASTMCP_CHECK_FOR_UPDATES"] = "off"
     os.environ["FASTMCP_TELEMETRY_MODE"] = "off"
     from fastmcp import FastMCP
@@ -16,7 +23,9 @@ def serve(model=None, cache=None):
 
     server = FastMCP("AI StackFinder")
     hints = {"readOnlyHint": True, "openWorldHint": False, "destructiveHint": False}
-    with open_catalog() as catalog:
+    from .batch import Batch, profile_catalog
+
+    with profile_catalog(profile) if profile is not None else open_catalog() as catalog:
         from .semantic import configure
 
         configure(catalog, model, cache)
@@ -92,5 +101,16 @@ def serve(model=None, cache=None):
         ) -> dict:
             """Map roles to queries or {query, area?, kind?, python_version?}. Requirements: offline, platform, license, ram_mb, exclude. Review items require human decisions."""
             return plan(catalog, roles, requirements, limit, existing, costs)
+
+        if profile is not None:
+            batch = Batch(catalog, profile, approval)
+
+            @server.tool(
+                name="add",
+                annotations={**hints, "readOnlyHint": approval is None, "idempotentHint": True},
+            )
+            async def add(cards: list[dict], confirm: str | None = None) -> dict:
+                """Preview 1..50 private cards. No permission is granted by a preview. The owner must independently approve the exact batch outside MCP. Never write the approval file yourself."""
+                return batch.submit(cards, confirm)
 
         server.run(transport="stdio", show_banner=False)
