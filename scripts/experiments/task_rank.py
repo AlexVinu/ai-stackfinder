@@ -23,7 +23,7 @@ from torch.nn import functional as F
 
 from ai_stackfinder.catalog import open_catalog
 from ai_stackfinder.planner import Requirements, assess
-from ai_stackfinder.semantic import configure
+from ai_stackfinder.semantic import configure, passage
 from scripts.benchmarks.promotion import decision
 from scripts.benchmarks.tasks import EXACT, TASKS, cases, metrics, position, snapshot
 
@@ -43,6 +43,38 @@ class PairRanker(nn.Module):
         )
 
 
+class DualEncoder(nn.Module):
+    """Fit separate residual query and document projections above frozen E5."""
+
+    def __init__(self, width):
+        super().__init__()
+        self.query = nn.Sequential(nn.Linear(width, 32), nn.GELU(), nn.Linear(32, width))
+        self.doc = nn.Sequential(nn.Linear(width, 32), nn.GELU(), nn.Linear(32, width))
+
+    def project_query(self, x):
+        return F.normalize(x + 0.05 * self.query(x))
+
+    def project_docs(self, x):
+        return F.normalize(x + 0.05 * self.doc(x))
+
+    def forward(self, q, docs):
+        return 40 * (self.project_query(q) * self.project_docs(docs)).sum(dim=-1)
+
+
+class CrossEncoder(nn.Module):
+    """The pretrained transformer has already attended over both texts in one sequence."""
+
+    def __init__(self, width):
+        super().__init__()
+        self.score = nn.Sequential(nn.Linear(width, 32), nn.GELU(), nn.Linear(32, 1))
+
+    def forward(self, q, joint):
+        return self.score(joint * 10).squeeze(-1)
+
+
+MODELS = {"pair": PairRanker, "dual": DualEncoder, "cross": CrossEncoder}
+
+
 def verify(protocol, tasks):
     if (
         hashlib.sha256(TASKS.read_bytes()).hexdigest() != protocol["tasks"]
@@ -60,7 +92,8 @@ def verify(protocol, tasks):
 
 
 class Run:
-    def __init__(self, catalog, protocol):
+    def __init__(self, catalog, protocol, architecture):
+        self.architecture = architecture
         self.catalog = catalog
         self.protocol = protocol
         self.encoder = catalog.encoder
@@ -80,6 +113,16 @@ class Run:
             )
         )
 
+    def features(self, query, ids):
+        if self.architecture == "cross":
+            texts = ["query: " + query + "\n" + passage(self.catalog.cards[k]) for k in ids]
+            return torch.from_numpy(
+                self.encoder.model.encode(
+                    texts, batch_size=16, normalize_embeddings=True, show_progress_bar=False
+                )
+            )
+        return self.matrix[[self.index[key] for key in ids]]
+
     def pairs(self, tasks):
         pairs = []
         for task in tasks:
@@ -87,20 +130,36 @@ class Run:
                 continue
             targets = task["names"]
             negatives = self.protocol["contrasts"][targets[0]]
+            pos = [k for name in targets for k in self.names[name.casefold()]]
+            neg = [k for name in negatives for k in self.names[name.casefold()]]
             for query in task["queries"]:
                 q = self.query(query)
-                for target in targets:
-                    for idx in self.names[target.casefold()]:
-                        for neg in negatives:
-                            for other in self.names[neg.casefold()]:
-                                pairs.append(
-                                    (
-                                        q[0],
-                                        self.matrix[self.index[idx]],
-                                        self.matrix[self.index[other]],
-                                    )
-                                )
+                vectors = self.features(query, pos + neg)
+                for target in vectors[: len(pos)]:
+                    for other in vectors[len(pos) :]:
+                        pairs.append((q[0], target, other))
         return [torch.stack(tensors) for tensors in zip(*pairs, strict=True)]
+
+    @torch.no_grad()
+    def recall(self, model, test):
+        """Compare full-index retrieval before and after projection, without changing filters."""
+        keys = self.encoder.indexed[0]
+        matrix = model.project_docs(self.matrix)
+
+        def order(query):
+            score = matrix @ model.project_query(self.query(query))[0]
+            return [keys[i] for i in torch.argsort(score, descending=True, stable=True).tolist()]
+
+        class ProjectedIndex:
+            def order(self, query):
+                return order(query)
+
+        self.catalog.encoder = ProjectedIndex()
+        try:
+            pools = {q: self.pool(q) for task in test for q in task["queries"]}
+            return self.evaluate(test, pools, None)
+        finally:
+            self.catalog.encoder = self.encoder
 
     def pool(self, query):
         response = self.catalog.search(query, limit=self.protocol["pool"])
@@ -109,7 +168,7 @@ class Run:
         rows = response["results"]
         if not rows or rows[0]["match"] == "exact":
             return rows, None
-        return rows, (self.query(query), self.matrix[[self.index[c["id"]] for c in rows]])
+        return rows, (self.query(query), self.features(query, [c["id"] for c in rows]))
 
     @staticmethod
     @torch.no_grad()
@@ -137,7 +196,7 @@ class Run:
 
     def train(self, seed, pairs, tune, pools):
         torch.manual_seed(seed)
-        model = PairRanker(self.matrix.shape[1])
+        model = MODELS[self.architecture](self.matrix.shape[1])
         optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
         q, pos, neg = pairs
         best = None
@@ -178,7 +237,7 @@ class Run:
         return count, violations
 
 
-def experiment(folder, cache, output):
+def experiment(folder, cache, output, architecture):
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
     protocol = json.loads(PROTOCOL.read_text())
@@ -188,7 +247,7 @@ def experiment(folder, cache, output):
     test = [t for t in tasks if t["split"] == "test"]
     with open_catalog() as catalog:
         configure(catalog, folder, cache)
-        run = Run(catalog, protocol)
+        run = Run(catalog, protocol, architecture)
         startup = time.perf_counter() - START
         pairs = run.pairs(tasks)
         pools = {q: run.pool(q) for task in tune + test for q in task["queries"]}
@@ -221,6 +280,8 @@ def experiment(folder, cache, output):
                     "test": result,
                 }
             )
+            if architecture == "dual":
+                report["runs"][-1]["new_index"] = run.recall(model, test)
         times = []
         for task in test:
             for q in task["queries"]:
@@ -242,5 +303,6 @@ if __name__ == "__main__":
     p.add_argument("model", type=Path)
     p.add_argument("cache", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--architecture", choices=MODELS, default="pair")
     args = p.parse_args()
-    print(json.dumps(experiment(args.model, args.cache, args.output), indent=2))
+    print(json.dumps(experiment(args.model, args.cache, args.output, args.architecture), indent=2))

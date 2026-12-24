@@ -1,0 +1,634 @@
+{
+  "protocol": "c64813bc167a9a5bff493e5cae8480292cbe74d4108a704f2b7326c67f8e2863",
+  "torch": "2.16.0",
+  "pairs": 324,
+  "startup_s": 2.531,
+  "baseline": {
+    "tasks": 10,
+    "first5": 9,
+    "queries": 40,
+    "hit5": 27,
+    "robust5": 2,
+    "hit10": 29,
+    "robust10": 2,
+    "in_pool": 35,
+    "positions": [
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        18,
+        null
+      ],
+      [
+        1,
+        1,
+        1,
+        12
+      ],
+      [
+        1,
+        1,
+        13,
+        20
+      ],
+      [
+        1,
+        1,
+        19,
+        1
+      ],
+      [
+        1,
+        null,
+        1,
+        9
+      ],
+      [
+        1,
+        3,
+        1,
+        null
+      ],
+      [
+        1,
+        1,
+        1,
+        5
+      ],
+      [
+        1,
+        5,
+        1,
+        null
+      ],
+      [
+        null,
+        16,
+        1,
+        6
+      ],
+      [
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "seed": 17,
+      "epoch": 30,
+      "weights_sha256": "827a9b63f7e500ae678d11302cb1f66e1f4769bd6e042e2a5c862e5c7087b41f",
+      "exact_top1": 15,
+      "checked": 1356,
+      "constraint_violations": 0,
+      "test": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 25,
+        "robust5": 1,
+        "hit10": 28,
+        "robust10": 1,
+        "in_pool": 35,
+        "positions": [
+          [
+            1,
+            1,
+            4,
+            4
+          ],
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            17
+          ],
+          [
+            1,
+            1,
+            19,
+            20
+          ],
+          [
+            1,
+            1,
+            19,
+            1
+          ],
+          [
+            1,
+            null,
+            1,
+            17
+          ],
+          [
+            1,
+            3,
+            6,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            2,
+            2,
+            null
+          ],
+          [
+            null,
+            8,
+            1,
+            6
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "new_index": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 26,
+        "robust5": 1,
+        "hit10": 31,
+        "robust10": 3,
+        "in_pool": 35,
+        "positions": [
+          [
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            7
+          ],
+          [
+            1,
+            1,
+            7,
+            19
+          ],
+          [
+            1,
+            1,
+            13,
+            1
+          ],
+          [
+            1,
+            null,
+            1,
+            6
+          ],
+          [
+            1,
+            4,
+            1,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            6
+          ],
+          [
+            1,
+            4,
+            1,
+            null
+          ],
+          [
+            null,
+            12,
+            1,
+            9
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "epoch": 30,
+      "weights_sha256": "efac823a09535d126ef1c7043b971f916160163432d04173b0ad496f84fa2e99",
+      "exact_top1": 15,
+      "checked": 1356,
+      "constraint_violations": 0,
+      "test": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 25,
+        "robust5": 0,
+        "hit10": 28,
+        "robust10": 1,
+        "in_pool": 35,
+        "positions": [
+          [
+            2,
+            2,
+            3,
+            6
+          ],
+          [
+            1,
+            1,
+            17,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            19
+          ],
+          [
+            2,
+            1,
+            19,
+            20
+          ],
+          [
+            1,
+            1,
+            18,
+            1
+          ],
+          [
+            1,
+            null,
+            1,
+            17
+          ],
+          [
+            1,
+            3,
+            7,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            15
+          ],
+          [
+            1,
+            1,
+            2,
+            null
+          ],
+          [
+            null,
+            10,
+            1,
+            2
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "new_index": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 26,
+        "robust5": 1,
+        "hit10": 30,
+        "robust10": 3,
+        "in_pool": 35,
+        "positions": [
+          [
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            15,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            9
+          ],
+          [
+            1,
+            1,
+            14,
+            null
+          ],
+          [
+            1,
+            1,
+            16,
+            1
+          ],
+          [
+            1,
+            null,
+            1,
+            9
+          ],
+          [
+            1,
+            4,
+            2,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            7
+          ],
+          [
+            1,
+            3,
+            1,
+            null
+          ],
+          [
+            12,
+            13,
+            1,
+            6
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "seed": 71,
+      "epoch": 1,
+      "weights_sha256": "c505553b0b7d215dfdd6e7a31df3b0eb817b438c11e4ce07416c696c978e82ec",
+      "exact_top1": 15,
+      "checked": 1356,
+      "constraint_violations": 0,
+      "test": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 27,
+        "robust5": 1,
+        "hit10": 27,
+        "robust10": 1,
+        "in_pool": 35,
+        "positions": [
+          [
+            1,
+            1,
+            5,
+            5
+          ],
+          [
+            1,
+            1,
+            18,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            19
+          ],
+          [
+            1,
+            1,
+            19,
+            20
+          ],
+          [
+            1,
+            1,
+            20,
+            1
+          ],
+          [
+            1,
+            null,
+            1,
+            17
+          ],
+          [
+            1,
+            3,
+            2,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            12
+          ],
+          [
+            1,
+            3,
+            3,
+            null
+          ],
+          [
+            null,
+            14,
+            2,
+            2
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "new_index": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 27,
+        "robust5": 2,
+        "hit10": 31,
+        "robust10": 3,
+        "in_pool": 35,
+        "positions": [
+          [
+            1,
+            1,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            16,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            11
+          ],
+          [
+            1,
+            1,
+            10,
+            null
+          ],
+          [
+            1,
+            1,
+            18,
+            1
+          ],
+          [
+            1,
+            6,
+            1,
+            10
+          ],
+          [
+            1,
+            4,
+            1,
+            null
+          ],
+          [
+            1,
+            1,
+            1,
+            5
+          ],
+          [
+            1,
+            5,
+            1,
+            null
+          ],
+          [
+            null,
+            14,
+            1,
+            6
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    }
+  ],
+  "p95_ms": 29.047,
+  "peak_mib": 1148.5,
+  "decision": {
+    "gates": {
+      "robust5": false,
+      "hit5": false,
+      "exact": true,
+      "constraints": true,
+      "startup": true,
+      "latency": true,
+      "memory": true
+    },
+    "eligible": false
+  }
+}

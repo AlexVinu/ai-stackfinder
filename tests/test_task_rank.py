@@ -50,3 +50,23 @@ def test_promotion_requires_every_seed_and_budget():
         r["runs"][0][key] = current
     r["p95_ms"] = 51
     assert not decision(r)["eligible"]
+
+
+@pytest.mark.parametrize("architecture", ["dual", "cross"])
+def test_alternate_architectures(architecture):
+    base = json.loads((EVAL / "task-rank.json").read_text())
+    r = json.loads((EVAL / f"task-rank-{architecture}.json").read_text())
+    assert r["baseline"] == base["baseline"] and r["protocol"] == base["protocol"]
+    assert r["decision"] == decision(r)
+    assert not r["decision"]["eligible"]
+    for row in r["runs"]:
+        assert row["test"]["in_pool"] == r["baseline"]["in_pool"]
+        assert row["constraint_violations"] == 0 and row["exact_top1"] == len(EXACT)
+        for key in ["test", "new_index"] if architecture == "dual" else ["test"]:
+            result = row[key]
+            assert result["in_pool"] == sum(
+                rank is not None for task in result["positions"] for rank in task
+            )
+            assert result["robust5"] == sum(
+                all(rank and rank <= 5 for rank in task) for task in result["positions"]
+            )
