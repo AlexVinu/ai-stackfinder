@@ -99,7 +99,7 @@ def serve(model=None, cache=None, profile=None, approval=None):
             existing: list[str] | None = None,
             costs: dict | None = None,
         ) -> dict:
-            """Map roles to queries or {query, area?, kind?, python_version?}. Requirements: offline, platform, license, ram_mb, exclude. Review items require human decisions."""
+            """Map roles to queries or {query, area?, kind?, python_version?, needs?, resolution?}. Requirements: offline, platform, license, ram_mb, exclude. Review items require human decisions."""
             return plan(catalog, roles, requirements, limit, existing, costs)
 
         if profile is not None:

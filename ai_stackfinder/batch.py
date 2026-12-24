@@ -195,7 +195,10 @@ class Batch:
 
     def _refresh(self):
         target = self.catalog
-        fresh = Catalog(chain(public_cards(), personal.cards(self.path)))
+        # Keep the public snapshot of this session, including any selection
+        # of sources. A private write must never introduce other public cards.
+        public = (c for k, c in target.cards.items() if not k.startswith("private:"))
+        fresh = Catalog(chain(public, personal.cards(self.path)))
         if target.encoder:
             try:
                 target.encoder.refresh(fresh.cards)

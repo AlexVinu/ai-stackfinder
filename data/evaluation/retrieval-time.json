@@ -1,0 +1,161 @@
+{
+  "cpu": "Apple M5",
+  "code": "6bcd67ac17d023ea59fa6f0716487528245fc95a16b84d2e8980198662733a12",
+  "queries": "38f345294d2f3c88ca83088ad96dab6c66921ccce7520bc569f229d5e729f505",
+  "runtime": [
+    "Darwin",
+    "27.3.0",
+    "arm64",
+    "3.11.18",
+    "3.55.0"
+  ],
+  "snapshot": "7cadaf20a6f4a4dc4c12dc4d1b8bfbfb41f5756cbe94a6a3cc81e7663178e061",
+  "results": {
+    "p0": {
+      "quality": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 30,
+        "robust5": 4,
+        "hit10": 30,
+        "robust10": 4,
+        "exact_top1": 15
+      },
+      "requests": 179,
+      "startup_s": [
+        0.1015,
+        0.0907,
+        0.1129
+      ],
+      "median_ms": [
+        0.27,
+        0.244,
+        0.244
+      ],
+      "p95_ms": [
+        23.902,
+        18.903,
+        20.38
+      ],
+      "peak_mib": [
+        90.1,
+        89.8,
+        90.4
+      ]
+    },
+    "bm25": {
+      "quality": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 30,
+        "robust5": 4,
+        "hit10": 30,
+        "robust10": 4,
+        "exact_top1": 15
+      },
+      "requests": 179,
+      "startup_s": [
+        0.092,
+        0.0924,
+        0.091
+      ],
+      "median_ms": [
+        0.286,
+        0.293,
+        0.29
+      ],
+      "p95_ms": [
+        27.693,
+        25.372,
+        26.179
+      ],
+      "peak_mib": [
+        89.9,
+        91.3,
+        89.9
+      ]
+    },
+    "e5": {
+      "quality": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 26,
+        "robust5": 1,
+        "hit10": 26,
+        "robust10": 1,
+        "exact_top1": 12
+      },
+      "requests": 179,
+      "model": "6f784f80bcf5d0a926fba260ea7d832ca36b2dd4ef616eeebe549e2cf5c9353b",
+      "versions": {
+        "numpy": "2.4.6",
+        "torch": "2.16.0",
+        "sentence-transformers": "5.7.0",
+        "transformers": "4.57.6"
+      },
+      "startup_s": [
+        3.4702,
+        2.6035,
+        2.5916
+      ],
+      "median_ms": [
+        6.959,
+        6.546,
+        6.851
+      ],
+      "p95_ms": [
+        7.409,
+        7.124,
+        7.595
+      ],
+      "peak_mib": [
+        1024.5,
+        1024.5,
+        1024.1
+      ]
+    },
+    "rrf": {
+      "quality": {
+        "tasks": 10,
+        "first5": 9,
+        "queries": 40,
+        "hit5": 27,
+        "robust5": 2,
+        "hit10": 29,
+        "robust10": 2,
+        "exact_top1": 15
+      },
+      "requests": 179,
+      "model": "6f784f80bcf5d0a926fba260ea7d832ca36b2dd4ef616eeebe549e2cf5c9353b",
+      "versions": {
+        "numpy": "2.4.6",
+        "torch": "2.16.0",
+        "sentence-transformers": "5.7.0",
+        "transformers": "4.57.6"
+      },
+      "startup_s": [
+        2.6349,
+        2.6792,
+        2.6281
+      ],
+      "median_ms": [
+        7.205,
+        7.288,
+        7.212
+      ],
+      "p95_ms": [
+        40.004,
+        43.134,
+        40.141
+      ],
+      "peak_mib": [
+        1030.2,
+        1031.1,
+        1028.5
+      ]
+    }
+  }
+}

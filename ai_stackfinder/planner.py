@@ -1,12 +1,11 @@
 """Explicit requirements only. Retrieval order can break ties among eligible cards."""
 
-from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 
 from .catalog import check_query
 from .retrieval import grouped
-from .stacks import compare, validate_selection, version_rule, version_status
+from .stacks import compare, validate_selection
 from .updates import quality
 
 
@@ -131,6 +130,8 @@ def assemble(options, budget):
 
 
 def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
+    from .guidance import screened_candidates
+
     if not isinstance(roles, dict) or not 1 <= len(roles) <= 12:
         raise ValueError("Provide 1 to 12 named roles")
     req = Requirements.parse({} if requirements is None else requirements)
@@ -140,33 +141,40 @@ def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
         check_query(role, limit)
         if isinstance(spec, str):
             spec = {"query": spec}
-        if not isinstance(spec, dict) or spec.keys() - {"query", "area", "kind", "python_version"}:
-            raise ValueError("Expected query and optional area, kind")
+        if not isinstance(spec, dict) or spec.keys() - {
+            "query",
+            "area",
+            "kind",
+            "python_version",
+            "needs",
+            "resolution",
+        }:
+            raise ValueError("Expected query and optional role filters")
         for key in {"area", "kind"} & spec.keys():
             check_query(spec[key], 1)
         check_query(spec.get("query"), limit)
-        rule = version_rule(spec.get("python_version"))
-        rejected = Counter()
+        rows, verdicts, diagnostic = screened_candidates(
+            catalog,
+            spec["query"],
+            limit,
+            False,
+            spec.get("kind"),
+            spec.get("area"),
+            requirements,
+            spec.get("needs"),
+            spec.get("python_version"),
+            spec.get("resolution"),
+        )
         owner = []
         eligible = []
-        rows, filtered, info = catalog.candidates(
-            spec["query"], kind=spec.get("kind"), area=spec.get("area")
-        )
-        if filtered:
-            rejected["role_filter"] = filtered
         pending = []
         for card, match in rows:
-            blocked, review = assess(card, req)
-            version = version_status(card, rule)
-            if version == "version":
-                blocked.append(version)
-            elif version:
-                review.append(version)
+            flags = verdicts[card["id"]]
+            review = list(flags["owner_review"])
+            review.extend("feature_unknown:" + name for name in flags["unconfirmed_features"])
             if match in {"terms", "rrf"} and not review:
                 review.append("task_match_unverified")
-            if blocked:
-                rejected.update(blocked)
-            elif review:
+            if review:
                 pending.append((card, match, review))
             else:
                 eligible.append(dict(card, match=match))
@@ -183,10 +191,11 @@ def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
         if eligible:
             options[role] = eligible
         report[role] = {
-            "retrieval": info,
+            "retrieval": diagnostic["retrieval"],
+            "external_search": diagnostic["external_search"],
             "owner_review": owner,
             "review_count": review_count,
-            "rejections": dict(rejected),
+            "rejections": diagnostic["rejections"],
         }
     chosen, truncated = assemble(options, req.ram_mb)
     validate_selection(options, chosen, req)

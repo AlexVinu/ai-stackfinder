@@ -123,9 +123,10 @@ def diagnose(scope, statuses, empty, weak, previous):
     return hint(scope, None, [], [], previous)
 
 
-def search_one(
-    catalog, query, limit, fuzzy, terms, kind, area, requirements, needs, python_version, resolution
+def screened_candidates(
+    catalog, query, limit, terms, kind, area, requirements, needs, python_version, resolution
 ):
+    """Share one retrieval and eligibility pass between lookup and planning."""
     req = Requirements.parse({} if requirements is None else requirements)
     rule = version_rule(python_version)
     needs = names([] if needs is None else needs)
@@ -163,6 +164,26 @@ def search_one(
     guidance = diagnose(scope, statuses, empty, weak, resolution)
     if filtered:
         rejected["role_filter"] = filtered
+    return (
+        eligible,
+        verdicts,
+        {
+            "results": hits,
+            "retrieval": info,
+            "checks": statuses,
+            "rejections": dict(rejected),
+            "external_search": guidance,
+        },
+    )
+
+
+def search_one(
+    catalog, query, limit, fuzzy, terms, kind, area, requirements, needs, python_version, resolution
+):
+    _, _, result = screened_candidates(
+        catalog, query, limit, terms, kind, area, requirements, needs, python_version, resolution
+    )
+    hits = result["results"]
     suggestions = []
     if fuzzy and not hits:
         from rapidfuzz import fuzz, process
@@ -174,14 +195,7 @@ def search_one(
                 query.strip().casefold(), choices, scorer=fuzz.ratio, score_cutoff=75, limit=3
             )
         ]
-    return {
-        "results": hits,
-        "suggestions": suggestions,
-        "retrieval": info,
-        "checks": statuses,
-        "rejections": dict(rejected),
-        "external_search": guidance,
-    }
+    return dict(result, suggestions=suggestions)
 
 
 def search_roles(catalog, roles, requirements=None, limit=10, terms=False, fuzzy=False):

@@ -181,20 +181,34 @@ class Run:
             raise ValueError("Nonfinite score")
         return [rows[i] for i in torch.argsort(scores, descending=True, stable=True).tolist()]
 
+    @staticmethod
+    def position(rows, task):
+        if "positive_ids" not in task:
+            return position(rows, task["names"])
+        targets = set(task["positive_ids"])
+        return next(
+            (
+                i
+                for i, c in enumerate(rows, 1)
+                if targets.intersection([c["id"], *(s["id"] for s in c.get("sources", []))])
+            ),
+            None,
+        )
+
     def evaluate(self, tasks, pools, model):
         details = []
         for task in tasks:
             ranks = []
             for query in task["queries"]:
                 ranked = self.rerank(model, pools[query])
-                ranks.append(position(ranked, task["names"]))
+                ranks.append(self.position(ranked, task))
             details.append({"split": task["split"], "names": task["names"], "ranks": ranks})
         report = metrics(details)["all"]
         report["in_pool"] = sum(r is not None for t in details if t["names"] for r in t["ranks"])
         report["positions"] = [t["ranks"] for t in details]
         return report
 
-    def train(self, seed, pairs, tune, pools):
+    def train(self, seed, pairs, tune, pools, *, alignment=None):
         torch.manual_seed(seed)
         model = MODELS[self.architecture](self.matrix.shape[1])
         optimizer = torch.optim.AdamW(model.parameters(), lr=0.003)
@@ -203,6 +217,15 @@ class Run:
         for epoch in range(1, max(self.protocol["epochs"]) + 1):
             optimizer.zero_grad()
             loss = F.softplus(model(q, neg) - model(q, pos)).mean()
+            if alignment is not None:
+                # Weak descriptions can attract their source document. They say
+                # nothing about the relevance of documents in the rest of the batch.
+                query, document = alignment
+                loss = (
+                    loss
+                    + F.mse_loss(model.project_query(query), model.project_docs(document))
+                    * query.shape[1]
+                )
             loss.backward()
             optimizer.step()
             if epoch in self.protocol["epochs"]:

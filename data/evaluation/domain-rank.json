@@ -1,0 +1,124 @@
+{
+  "data": {
+    "cards": "0eb19d12d96fe8277a1d6f76e6b86692abee170044564dd76fa58b255900a44c",
+    "ranking": "de64d88d9210e13e940e8b55c012b01e1f29b4b28fb02120e63f7899697288a1",
+    "keywords": "2d0f230d02a8e14fed80b453e757168db2c03e8c90fce34b93bbdc534680eb2e",
+    "summaries": "43280c180a2bf07d7ea973e7c031bcd9bf0774444662e31ab1f5a62ecf705312"
+  },
+  "model": "6f784f80bcf5d0a926fba260ea7d832ca36b2dd4ef616eeebe549e2cf5c9353b",
+  "excluded_english_summaries": 1244,
+  "versions": {
+    "sqlite": "3.55.0",
+    "numpy": "2.4.6",
+    "torch": "2.16.0",
+    "sentence-transformers": "5.7.0",
+    "transformers": "4.57.6"
+  },
+  "shortlists": {
+    "keywords_en": {
+      "queries": 1100,
+      "without_lexical_match": 308,
+      "more_than_five": 1058,
+      "given": {
+        "first": 105,
+        "hit5": 591,
+        "hit5_long": 549,
+        "mrr": 0.3018
+      },
+      "bm25": {
+        "first": 686,
+        "hit5": 920,
+        "hit5_long": 878,
+        "mrr": 0.7211
+      },
+      "e5": {
+        "first": 710,
+        "hit5": 989,
+        "hit5_long": 947,
+        "mrr": 0.7537
+      },
+      "rrf": {
+        "first": 756,
+        "hit5": 995,
+        "hit5_long": 953,
+        "mrr": 0.7832
+      }
+    },
+    "summaries_ru": {
+      "queries": 145,
+      "without_lexical_match": 54,
+      "more_than_five": 139,
+      "given": {
+        "first": 27,
+        "hit5": 75,
+        "hit5_long": 69,
+        "mrr": 0.3572
+      },
+      "bm25": {
+        "first": 85,
+        "hit5": 113,
+        "hit5_long": 107,
+        "mrr": 0.689
+      },
+      "e5": {
+        "first": 138,
+        "hit5": 145,
+        "hit5_long": 139,
+        "mrr": 0.97
+      },
+      "rrf": {
+        "first": 130,
+        "hit5": 145,
+        "hit5_long": 139,
+        "mrr": 0.9384
+      }
+    }
+  },
+  "documents": 21315,
+  "reference": {
+    "keywords_en": {
+      "queries": 1166,
+      "target_ids": 1242,
+      "bm25": {
+        "first": 322,
+        "hit5": 505,
+        "hit20": 676,
+        "ids_at5": 523
+      },
+      "e5": {
+        "first": 244,
+        "hit5": 416,
+        "hit20": 555,
+        "ids_at5": 434
+      },
+      "rrf": {
+        "first": 320,
+        "hit5": 545,
+        "hit20": 702,
+        "ids_at5": 568
+      }
+    },
+    "summaries_ru": {
+      "queries": 146,
+      "target_ids": 148,
+      "bm25": {
+        "first": 33,
+        "hit5": 55,
+        "hit20": 73,
+        "ids_at5": 57
+      },
+      "e5": {
+        "first": 115,
+        "hit5": 130,
+        "hit20": 140,
+        "ids_at5": 132
+      },
+      "rrf": {
+        "first": 90,
+        "hit5": 121,
+        "hit20": 139,
+        "ids_at5": 123
+      }
+    }
+  }
+}

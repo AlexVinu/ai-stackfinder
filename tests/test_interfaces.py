@@ -47,6 +47,15 @@ def test_stdio(monkeypatch):
             report = (await client.call_tool("search", {"roles": roles})).data["roles"]
             assert report["build"]["results"][0]["name"] == "FastMCP"
             assert report["absent"]["external_search"]["action"] == "find_alternatives"
+            roles["absent"] = {
+                "query": roles["absent"],
+                "resolution": {
+                    "token": report["absent"]["external_search"]["token"],
+                    "outcome": "declined",
+                },
+            }
+            repeated = (await client.call_tool("assess", {"roles": roles})).data
+            assert repeated["roles"]["absent"]["external_search"]["action"] == "stop"
             ids = {"x": {"ids": ["project:iroh"], "needs": ["hypothetical"]}}
             detail = (await client.call_tool("assess", {"roles": ids})).data
             assert detail == cli("assess", json.dumps(ids))

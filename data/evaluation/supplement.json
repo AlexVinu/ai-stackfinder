@@ -1,0 +1,224 @@
+{
+  "data": {
+    "tasks": "91cbfb10ae1f83d1684a7d01051fddb23d254c9aa2f4822e4c5b0b939ffaac50",
+    "providers": "16d91ff028f64a734cf07f5ab4f4e1a8bb5f5800596cbb08ae40edb8530208ce",
+    "weak": "add909b7d20ce1b6af8baba2c57e0ee63f37886ac5a73b19ddcdb16e8c71a818",
+    "descriptions": "31dc20999af6b5c738fa5c9596aa4cffeffc95d3c546715277a8c40f8500cd60"
+  },
+  "snapshot": "7cadaf20a6f4a4dc4c12dc4d1b8bfbfb41f5756cbe94a6a3cc81e7663178e061",
+  "model": "6f784f80bcf5d0a926fba260ea7d832ca36b2dd4ef616eeebe549e2cf5c9353b",
+  "versions": {
+    "numpy": "2.4.6",
+    "torch": "2.16.0",
+    "sentence-transformers": "5.7.0",
+    "transformers": "4.57.6"
+  },
+  "training": {
+    "tasks": 72,
+    "providers": 11624,
+    "descriptions": 1233
+  },
+  "p0": {
+    "tasks": 6,
+    "first5": 0,
+    "queries": 24,
+    "hit5": 4,
+    "robust5": 0,
+    "hit10": 5,
+    "robust10": 0,
+    "in_pool": 6
+  },
+  "rrf": {
+    "tasks": 6,
+    "first5": 0,
+    "queries": 24,
+    "hit5": 3,
+    "robust5": 0,
+    "hit10": 7,
+    "robust10": 0,
+    "in_pool": 8
+  },
+  "provider_cosine": {
+    "pairs": 1596,
+    "correct": 1561,
+    "ties": 0
+  },
+  "runs": [
+    {
+      "data": "v1",
+      "seed": 17,
+      "epoch": 1,
+      "checked": 1280,
+      "violations": 0,
+      "test": {
+        "tasks": 6,
+        "first5": 1,
+        "queries": 24,
+        "hit5": 3,
+        "robust5": 0,
+        "hit10": 5,
+        "robust10": 0,
+        "in_pool": 8
+      },
+      "provider": {
+        "pairs": 1596,
+        "correct": 1158,
+        "ties": 0
+      }
+    },
+    {
+      "data": "v1",
+      "seed": 43,
+      "epoch": 1,
+      "checked": 1280,
+      "violations": 0,
+      "test": {
+        "tasks": 6,
+        "first5": 0,
+        "queries": 24,
+        "hit5": 3,
+        "robust5": 0,
+        "hit10": 5,
+        "robust10": 0,
+        "in_pool": 8
+      },
+      "provider": {
+        "pairs": 1596,
+        "correct": 1349,
+        "ties": 0
+      }
+    },
+    {
+      "data": "v1",
+      "seed": 71,
+      "epoch": 1,
+      "checked": 1280,
+      "violations": 0,
+      "test": {
+        "tasks": 6,
+        "first5": 2,
+        "queries": 24,
+        "hit5": 4,
+        "robust5": 0,
+        "hit10": 5,
+        "robust10": 0,
+        "in_pool": 8
+      },
+      "provider": {
+        "pairs": 1596,
+        "correct": 1257,
+        "ties": 0
+      }
+    },
+    {
+      "data": "v1+v2",
+      "seed": 17,
+      "epoch": 5,
+      "checked": 1280,
+      "violations": 0,
+      "test": {
+        "tasks": 6,
+        "first5": 1,
+        "queries": 24,
+        "hit5": 4,
+        "robust5": 0,
+        "hit10": 5,
+        "robust10": 0,
+        "in_pool": 8
+      },
+      "provider": {
+        "pairs": 1596,
+        "correct": 1562,
+        "ties": 0
+      }
+    },
+    {
+      "data": "v1+v2",
+      "seed": 43,
+      "epoch": 15,
+      "checked": 1280,
+      "violations": 0,
+      "test": {
+        "tasks": 6,
+        "first5": 1,
+        "queries": 24,
+        "hit5": 5,
+        "robust5": 0,
+        "hit10": 5,
+        "robust10": 0,
+        "in_pool": 8
+      },
+      "provider": {
+        "pairs": 1596,
+        "correct": 1567,
+        "ties": 0
+      }
+    },
+    {
+      "data": "v1+v2",
+      "seed": 71,
+      "epoch": 15,
+      "checked": 1280,
+      "violations": 0,
+      "test": {
+        "tasks": 6,
+        "first5": 1,
+        "queries": 24,
+        "hit5": 5,
+        "robust5": 0,
+        "hit10": 5,
+        "robust10": 0,
+        "in_pool": 8
+      },
+      "provider": {
+        "pairs": 1596,
+        "correct": 1567,
+        "ties": 0
+      }
+    }
+  ],
+  "retrieval": [
+    {
+      "seed": 17,
+      "epoch": 15,
+      "new_index": {
+        "tasks": 6,
+        "first5": 1,
+        "queries": 24,
+        "hit5": 7,
+        "robust5": 0,
+        "hit10": 10,
+        "robust10": 0,
+        "in_pool": 11
+      }
+    },
+    {
+      "seed": 43,
+      "epoch": 15,
+      "new_index": {
+        "tasks": 6,
+        "first5": 1,
+        "queries": 24,
+        "hit5": 7,
+        "robust5": 0,
+        "hit10": 10,
+        "robust10": 0,
+        "in_pool": 11
+      }
+    },
+    {
+      "seed": 71,
+      "epoch": 15,
+      "new_index": {
+        "tasks": 6,
+        "first5": 1,
+        "queries": 24,
+        "hit5": 8,
+        "robust5": 0,
+        "hit10": 11,
+        "robust10": 1,
+        "in_pool": 11
+      }
+    }
+  ]
+}
