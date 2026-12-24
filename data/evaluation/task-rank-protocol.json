@@ -1,0 +1,35 @@
+{
+  "snapshot": "7cadaf20a6f4a4dc4c12dc4d1b8bfbfb41f5756cbe94a6a3cc81e7663178e061",
+  "tasks": "38f345294d2f3c88ca83088ad96dab6c66921ccce7520bc569f229d5e729f505",
+  "model": "6f784f80bcf5d0a926fba260ea7d832ca36b2dd4ef616eeebe549e2cf5c9353b",
+  "pool": 20,
+  "seeds": [17, 43, 71],
+  "epochs": [1, 5, 15, 30],
+  "selection": ["robust5", "hit5", "hit10"],
+  "gates": {
+    "test_robust5_strictly_above_both_baselines_all_seeds": true,
+    "test_hit5_no_regression": true,
+    "exact_top1": 15,
+    "constraint_violations": 0,
+    "max_p95_ms": 50,
+    "max_process_mib": 1536,
+    "max_startup_s": 6
+  },
+  "contrasts": {
+    "Blender": ["Inkscape", "GIMP"],
+    "Inkscape": ["Audacity", "VLC"],
+    "Audacity": ["Inkscape", "VLC"],
+    "GIMP": ["Inkscape", "Audacity"],
+    "VLC": ["Audacity", "Blender"],
+    "Prometheus": ["htop", "Traefik"],
+    "htop": ["Prometheus", "MinIO"],
+    "Traefik": ["MinIO", "OpenTelemetry"],
+    "MinIO": ["Prometheus", "Traefik"],
+    "OpenTelemetry": ["htop", "NGINX"],
+    "LibreOffice": ["Ghost", "DBeaver"],
+    "Syncthing": ["Gitea", "DBeaver"],
+    "Ghost": ["GitLab", "LibreOffice"],
+    "Gitea": ["Ghost", "Syncthing"],
+    "DBeaver": ["Nextcloud", "LibreOffice"]
+  }
+}
