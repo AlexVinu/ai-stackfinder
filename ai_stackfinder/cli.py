@@ -52,7 +52,9 @@ def parser():
             help="Include local observations for visible variants",
         )
         cmd.add_argument("--personal", type=Path)
-    commands.add_parser("mcp", help="Serve public data over stdio")
+    server = commands.add_parser("mcp", help="Serve public data over stdio")
+    server.add_argument("--model", type=Path)
+    server.add_argument("--cache", type=Path)
     add = commands.add_parser("add", help="Import private JSONL or YAML cards")
     add.add_argument("file", type=Path)
     note = commands.add_parser("note", help="Record a private observation")
@@ -98,7 +100,7 @@ def run(args):
     elif args.command == "mcp":
         from .server import serve
 
-        serve()
+        serve(args.model, args.cache)
     elif args.command == "semantic":
         from .catalog import check_query
         from .semantic import index, load_model, retrieve

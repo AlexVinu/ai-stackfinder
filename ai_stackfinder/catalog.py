@@ -64,6 +64,8 @@ def check_query(query, limit):
 class Catalog:
     def __init__(self, records, dictionary=None):
         self.dictionary = synonyms(dictionary or ROOT / "synonyms.json")
+        self.encoder = None
+        self.fallback = None
         self.cards = {}
         self.db = sqlite3.connect(":memory:")
         try:
@@ -170,16 +172,44 @@ class Catalog:
 
         rows = phrase
         accepted = [(c, m) for c, m in rows if applies(c)]
-        if not exact and (terms or (not accepted and '"' not in query and len(query.split()) > 1)):
+        hybrid = self.encoder is not None and not terms
+        if not exact and (
+            terms
+            or hybrid
+            or self.fallback
+            or (not accepted and '"' not in query and len(query.split()) > 1)
+        ):
             rows = list(self.terms(query, exact=False))
             accepted = [(c, m) for c, m in rows if applies(c)]
-        return accepted, len(rows) - len(accepted)
+        filtered = len(rows) - len(accepted)
+        mode = "exact" if exact else "bm25"
+        if hybrid and not exact:
+            from .semantic import fuse
+
+            try:
+                dense = self.encoder.order(query)
+            except (ImportError, OSError, RuntimeError, ValueError, TypeError, KeyError):
+                self.encoder = None
+                self.fallback = "encoding_failed"
+            else:
+                from itertools import islice
+
+                words = [c["id"] for c, _ in accepted]
+                dense = list(islice((k for k in dense if applies(self.cards[k])), 100))
+                ranked = fuse(words[:100], dense)
+                tail = [k for k in words[100:] if k not in ranked]
+                accepted = [(self.cards[k], "rrf") for k in ranked + tail]
+                mode = "rrf"
+        info = {"mode": mode}
+        if self.fallback:
+            info["fallback"] = self.fallback
+        return accepted, filtered, info
 
     def search(self, query, limit=10, fuzzy=False, terms=False, *, kind=None, area=None):
         check_query(query, limit)
         if type(fuzzy) is not bool:
             raise ValueError("fuzzy must be boolean")
-        rows, _ = self.candidates(query, kind=kind, area=area, terms=terms)
+        rows, _, info = self.candidates(query, kind=kind, area=area, terms=terms)
         hits = []
         for card, match in grouped(rows):
             hits.append(dict(card, match=match))
@@ -198,7 +228,7 @@ class Catalog:
                     query.strip().casefold(), choices, scorer=fuzz.ratio, score_cutoff=75, limit=3
                 )
             ]
-        return {"results": hits, "suggestions": hints}
+        return {"results": hits, "suggestions": hints, "retrieval": info}
 
 
 def open_catalog(personal_path=None, dictionary=None):

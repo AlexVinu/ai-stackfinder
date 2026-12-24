@@ -18,11 +18,11 @@ def passage(card):
 def load_model(folder, device="cpu"):
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
-    from sentence_transformers import SentenceTransformer
-
     folder = Path(folder).resolve(strict=True)
     if not (folder / "model.safetensors").is_file():
         raise ValueError("Provide a local multilingual-e5-small SafeTensors directory")
+    from sentence_transformers import SentenceTransformer
+
     fingerprint = hashlib.sha256()
     for path in sorted(folder.rglob("*")):
         if path.suffix not in (".safetensors", ".model", ".json") or not path.is_file():
@@ -118,7 +118,7 @@ def fuse(*lists):
     return sorted(scores, key=lambda key: (-scores[key], key))
 
 
-def retrieve(catalog, model, indexed, query):
+def dense_order(model, indexed, query):
     import numpy as np
 
     check_query(query, 1)
@@ -126,7 +126,68 @@ def retrieve(catalog, model, indexed, query):
     vector = model.encode(["query: " + query], normalize_embeddings=True, show_progress_bar=False)[
         0
     ]
-    dense = [keys[i] for i in np.argsort(-(matrix @ vector), kind="stable")[:100]]
+    scores = matrix @ vector
+    if not np.isfinite(scores).all():
+        raise ValueError("Invalid E5 scores")
+    return [keys[i] for i in np.argsort(-scores, kind="stable")]
+
+
+def retrieve(catalog, model, indexed, query):
+    dense = dense_order(model, indexed, query)[:100]
     lexical = [c["id"] for c, _ in catalog.matches(query)][:100]
     words = [c["id"] for c, _ in catalog.terms(query)][:100]
     return {"phrase": lexical, "bm25": words, "e5": dense, "rrf": fuse(words, dense)}
+
+
+class LocalEncoder:
+    """One trusted model per server. Never store private embeddings in the public cache."""
+
+    def __init__(self, model, revision, cache):
+        self.model = model
+        self.revision = revision
+        self.cache = cache
+        self.private = {}
+
+    def refresh(self, cards):
+        import numpy as np
+
+        public = {k: c for k, c in cards.items() if not k.startswith("private:")}
+        keys, matrix, count = index(public, self.cache, self.model, self.revision)
+        private = {}
+        for key, card in sorted(cards.items()):
+            if not key.startswith("private:") or card.get("archived") or card.get("listing_only"):
+                continue
+            text = passage(card)
+            cached = self.private.get(key)
+            if cached is None or cached[0] != text:
+                vector = self.model.encode(
+                    [text], normalize_embeddings=True, show_progress_bar=False
+                )[0]
+                cached = (text, vector)
+                count += 1
+            private[key] = cached
+        if private:
+            matrix = np.vstack([matrix, *(row[1] for row in private.values())])
+            keys.extend(private)
+        self.indexed = keys, matrix, count
+        self.private = private
+        return count
+
+    def order(self, query):
+        return dense_order(self.model, self.indexed, query)
+
+
+def configure(catalog, folder, cache):
+    """Startup paths are supplied by the local operator. Never return paths in responses."""
+    if folder is None and cache is None:
+        return
+    if folder is None or cache is None:
+        raise ValueError("Supply both --model and --cache")
+    try:
+        model, revision = load_model(folder)
+        encoder = LocalEncoder(model, revision, cache)
+        encoder.refresh(catalog.cards)
+    except (ImportError, OSError, RuntimeError, ValueError, TypeError, KeyError, sqlite3.Error):
+        catalog.fallback = "encoder_unavailable"
+    else:
+        catalog.encoder = encoder

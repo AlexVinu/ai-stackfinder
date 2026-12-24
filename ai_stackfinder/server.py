@@ -6,7 +6,7 @@ from .catalog import open_catalog
 from .planner import plan
 
 
-def serve():
+def serve(model=None, cache=None):
     os.environ["FASTMCP_CHECK_FOR_UPDATES"] = "off"
     os.environ["FASTMCP_TELEMETRY_MODE"] = "off"
     from fastmcp import FastMCP
@@ -15,6 +15,9 @@ def serve():
     server = FastMCP("AI StackFinder")
     hints = {"readOnlyHint": True, "openWorldHint": False, "destructiveHint": False}
     with open_catalog() as catalog:
+        from .semantic import configure
+
+        configure(catalog, model, cache)
 
         @server.tool(name="search", annotations=hints)
         async def lookup(

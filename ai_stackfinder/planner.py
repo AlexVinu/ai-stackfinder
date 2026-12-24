@@ -149,7 +149,7 @@ def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
         rejected = Counter()
         owner = []
         eligible = []
-        rows, filtered = catalog.candidates(
+        rows, filtered, info = catalog.candidates(
             spec["query"], kind=spec.get("kind"), area=spec.get("area")
         )
         if filtered:
@@ -162,7 +162,7 @@ def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
                 blocked.append(version)
             elif version:
                 review.append(version)
-            if match == "terms" and not review:
+            if match in {"terms", "rrf"} and not review:
                 review.append("task_match_unverified")
             if blocked:
                 rejected.update(blocked)
@@ -183,6 +183,7 @@ def plan(catalog, roles, requirements=None, limit=5, existing=None, costs=None):
         if eligible:
             options[role] = eligible
         report[role] = {
+            "retrieval": info,
             "owner_review": owner,
             "review_count": review_count,
             "rejections": dict(rejected),
